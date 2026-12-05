@@ -1,0 +1,145 @@
+#waitlist {
+  overflow: clip;
+}
+
+#waitlist .waitlist-content {
+  display: flex;
+  min-height: calc(100svh - 64px);
+  width: 100%;
+  max-width: 1152px;
+  margin-inline: auto;
+  padding: 80px 20px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#waitlist .waitlist-signup {
+  width: 100%;
+  margin-top: 32px;
+}
+
+#waitlist .waitlist-signup-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px auto;
+  gap: 12px;
+}
+
+#waitlist .waitlist-role-toggle {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+}
+
+#waitlist .waitlist-role-toggle label {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+#waitlist .waitlist-role-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+#waitlist .waitlist-role-toggle span {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#waitlist .waitlist-role-toggle input:checked + span {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+#waitlist .waitlist-role-toggle input:focus-visible + span {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  #waitlist .waitlist-content {
+    padding: 112px 32px;
+  }
+}
+
+#waitlist .waitlist-venom {
+  --venom-bleed: 320px;
+  position: relative;
+  width: 176px;
+  height: 50px;
+  align-self: center;
+}
+
+#waitlist .waitlist-venom-stage {
+  position: absolute;
+  inset: calc(-1 * var(--venom-bleed));
+  pointer-events: none;
+}
+
+#waitlist .waitlist-venom canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#waitlist .waitlist-venom button {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#waitlist .waitlist-venom[data-ready="true"] canvas {
+  visibility: visible;
+}
+
+#waitlist .waitlist-venom[data-ready="true"] button {
+  background: transparent;
+}
+
+#waitlist .waitlist-venom button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 5px;
+}
+
+@media (max-width: 767px) {
+  #waitlist .waitlist-signup-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #waitlist .waitlist-venom {
+    width: 100%;
+  }
+}

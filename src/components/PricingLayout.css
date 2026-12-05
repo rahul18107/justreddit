@@ -1,0 +1,32 @@
+#pricing .audience-bento {
+  align-items: stretch;
+}
+
+#pricing .bento-card .pricing-cta {
+  margin-top: auto;
+}
+
+#pricing .earnings-display {
+  margin-top: 22px;
+  font-size: 80px;
+}
+
+#pricing .earnings-display > span {
+  font-size: 46px;
+}
+
+#pricing .earnings-caption {
+  margin-top: 8px;
+}
+
+#pricing .creator-metrics {
+  margin-top: 24px;
+  margin-bottom: 24px;
+  padding-top: 20px;
+}
+
+@media (max-width: 767px) {
+  #pricing .bento-card .pricing-cta {
+    margin-top: 0;
+  }
+}

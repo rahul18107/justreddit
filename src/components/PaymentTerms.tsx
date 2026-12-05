@@ -1,8 +1,52 @@
-﻿import { PlacementComment } from "@/components/FirstPlacements";
+import { PlacementComment, RedditActions } from "@/components/FirstPlacements";
+import "./PaymentCheck.css";
+
+const reviewTitle = "Used [BRAND] for [X months] for [use case]. Honest thoughts, including what I didn't like (affiliate disclosure inside)";
+const reviewParagraphs = [
+  "I keep seeing people ask here whether [BRAND] is worth it, so I figured I'd write down my experience after using it for about [X months] for [specific use case].",
+  "Short version: it's good if you [type of person], but probably not worth it if you [type of person].",
+  "What I liked most was [specific thing #1, with a real detail or number]. [Specific thing #2] also made a real difference for me, and [specific thing #3] was a nice surprise because I didn't expect it going in.",
+  "It's not perfect though. [Real downside #1] bothered me the most, and [real downside #2] took some getting used to. I also found [something that annoyed you], which might not matter to you but is worth knowing about.",
+  "If you [situation], I'd honestly look at [ALTERNATIVE] instead. It's [cheaper / simpler / better at X] and I don't get anything from recommending it.",
+];
+
+function CheckRedditPost({ removed }: { removed: boolean }) {
+  const titleId = removed ? "check-removed-post-title" : "check-live-post-title";
+
+  return (
+    <article className={`payment-check-card${removed ? " payment-check-removed" : ""}`} aria-label={removed ? "Removed Reddit post" : "Live Reddit post"}>
+      <div className="payment-check-post" tabIndex={0} role="region" aria-labelledby={titleId}>
+        <header className="payment-check-post-header">
+          <span className="payment-check-community-avatar" aria-hidden="true">r/</span>
+          <div className="payment-check-post-meta">
+            <p><strong>r/SaaS</strong><span> · 3 hr ago</span></p>
+            <p>u/quiet_ledger</p>
+          </div>
+          <span className="payment-check-more" aria-hidden="true">•••</span>
+        </header>
+        <h4 id={titleId} className="payment-check-post-title">{removed ? "[Removed by Reddit]" : reviewTitle}</h4>
+        {removed ? (
+          <div className="payment-check-removal-notice">
+            <span className="payment-check-removal-symbol" aria-hidden="true" />
+            <p>Sorry, this post was removed by Reddit.</p>
+          </div>
+        ) : (
+          <div className="payment-check-post-body">{reviewParagraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+        )}
+      </div>
+      <div className="payment-check-post-actions"><RedditActions /></div>
+      <footer className="payment-check-footer">
+        <span className="payment-check-avatar" aria-hidden="true" />
+        <span className="payment-check-username">u/quiet_ledger</span>
+        <span className="payment-check-state">{removed ? "Removed · refunded in full" : "Live · creator paid 95%"}</span>
+      </footer>
+    </article>
+  );
+}
 
 export function PaymentTerms() {
   return (
-    <section id="payment" aria-labelledby="payment-heading" className="border-t border-border">
+    <section id="payment" aria-labelledby="payment-heading">
       <div className="mx-auto w-full max-w-[1164px] px-5 py-20 sm:px-8 sm:py-24">
         <h2 id="payment-heading" className="max-w-[720px] font-serif text-4xl tracking-tight sm:text-5xl">
           If it gets removed, you don&apos;t pay for it.
@@ -29,35 +73,32 @@ export function PaymentTerms() {
             <div className="payment-row-copy">
               <p className="payment-row-label">Post</p>
               <h3 id="payment-post-heading" className="font-serif">A creator answers in the thread.</h3>
-              <p className="payment-row-body">In their own words, with the partnership disclosed on the first line.</p>
+              <p className="payment-row-body">In their own words, with the partnership disclosed at the end.</p>
             </div>
             <div className="payment-comment-preview" aria-label="Preview of a disclosed creator comment">
-              <PlacementComment disclosureFirst highlightDisclosure />
+              <PlacementComment highlightDisclosure>
+                <p>I kept losing what we&apos;d agreed on sales calls, then wasting time rewriting notes.</p>
+                <p>I use XOOZ to record the call and search the account name afterwards. That way I can go back to what was actually said instead of guessing.</p>
+              </PlacementComment>
             </div>
           </article>
 
-          <article className="payment-row" aria-labelledby="payment-check-heading">
+          <article className="payment-row payment-check-row" aria-labelledby="payment-check-heading">
             <div className="payment-row-copy">
               <p className="payment-row-label">Check</p>
               <h3 id="payment-check-heading" className="font-serif">The creator is paid 48 hours later.</h3>
               <p className="payment-row-body">If the comment is gone by then, that placement comes back to you in full.</p>
             </div>
-            <div className="payment-outcomes" role="group" aria-label="Placement outcomes after 48 hours">
-              <div className="payment-outcome">
-                <p className="payment-outcome-status">Still up at 48h</p>
-                <div className="payment-comment-lines" aria-hidden="true"><span /><span /><span /></div>
-                <p className="payment-outcome-result">Creator paid <strong>95%</strong></p>
+            <div className="payment-check-preview">
+              <div className="payment-check-grid" role="group" aria-label="Placement outcomes after 48 hours">
+                <CheckRedditPost removed={false} />
+                <CheckRedditPost removed />
               </div>
-              <div className="payment-outcome payment-outcome-removed">
-                <p className="payment-outcome-status"><s>Removed</s></p>
-                <div className="payment-comment-lines" aria-hidden="true"><span /><span /><span /></div>
-                <p className="payment-outcome-result">Placement refunded in full</p>
-              </div>
+              <p className="payment-check-note">Full refund inside 48 hours. No exceptions.</p>
             </div>
           </article>
         </div>
 
-        <p className="mt-16 text-sm leading-relaxed text-muted-dim">Full refund inside 48 hours. No exceptions.</p>
       </div>
     </section>
   );

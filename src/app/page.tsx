@@ -4,6 +4,7 @@ import { HowItWorksVideo } from "@/components/HowItWorksVideo";
 import { FounderNote } from "@/components/FounderNote";
 import { Pricing } from "@/components/Pricing";
 import { HeroWaitlist } from "@/components/HeroWaitlist";
+import { LiquidMorphLink } from "@/components/LiquidMorphLink";
 import { PaymentTerms } from "@/components/PaymentTerms";
 import { WaitlistLink } from "@/components/WaitlistLink";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -42,7 +43,7 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-md">
+      <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="#top" className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong text-[11px] font-bold tracking-tight">
@@ -64,19 +65,13 @@ export default function Home() {
               FAQ
             </a>
           </nav>
-          <a
-            href="#waitlist"
-            className="rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition hover:bg-white/90"
-          >
-            Get placements
-          </a>
+          <LiquidMorphLink variant="nav" />
         </div>
       </header>
 
       <main id="top">
         <section className="relative overflow-hidden">
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pulse-line" />
 
           <div className="relative mx-auto max-w-6xl px-5 pb-8 pt-16 not-italic sm:px-8 sm:pb-12 sm:pt-24">
             <h1 className="fade-up fade-up-delay-1 mx-auto max-w-[62ch] text-center font-[family-name:var(--font-instrument)] text-[clamp(1.75rem,4.5vw,4.25rem)] font-normal not-italic leading-[1.08] tracking-tight text-foreground sm:whitespace-nowrap">
@@ -97,7 +92,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how" aria-label="How it works" className="scroll-mt-16 border-t border-border">
+        <section id="how" aria-label="How it works" className="scroll-mt-16">
           <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
             <HowItWorksVideo />
           </div>
@@ -107,8 +102,8 @@ export default function Home() {
         <PaymentTerms />
         <FounderNote />
 
-        <section id="waitlist" aria-labelledby="waitlist-heading" className="border-t border-border">
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+        <section id="waitlist" aria-labelledby="waitlist-heading">
+          <div className="waitlist-content">
             <h2 id="waitlist-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               Brands and creators start on December 15, 2026.
@@ -117,7 +112,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="faq" className="border-t border-border">
+        <section id="faq">
           <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
             <h2 className="text-center font-serif text-4xl tracking-tight sm:text-5xl">Questions</h2>
             <div className="mt-12 divide-y divide-border border-y border-border">
@@ -134,7 +129,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="border-t border-border">
+        <section>
           <div className="relative overflow-hidden px-5 py-24 text-center sm:px-8 sm:py-32">
             <div className="dot-grid pointer-events-none absolute inset-0 opacity-30" />
             <h2 className="relative font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">

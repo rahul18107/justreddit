@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 function RedditIcon({ name }: { name: "up" | "down" | "comment" | "share" | "repost" | "search" | "award" }) {
   const paths = {
     up: "m12 3 8 9h-5v9H9v-9H4l8-9Z",
@@ -12,7 +14,7 @@ function RedditIcon({ name }: { name: "up" | "down" | "comment" | "share" | "rep
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
-function RedditActions({ comment = false }: { comment?: boolean }) {
+export function RedditActions({ comment = false }: { comment?: boolean }) {
   return (
     <div className={comment ? "reddit-comment-actions" : "reddit-post-actions"} aria-label={comment ? "Comment actions preview" : "Post actions preview"}>
       <span className="reddit-vote-control" aria-label={comment ? "1 upvote" : "14 upvotes"}><RedditIcon name="up" /><span>{comment ? "1" : "14"}</span><RedditIcon name="down" /></span>
@@ -24,9 +26,10 @@ function RedditActions({ comment = false }: { comment?: boolean }) {
   );
 }
 
-export function PlacementComment({ disclosureFirst = false, highlightDisclosure = false }: {
+export function PlacementComment({ disclosureFirst = false, highlightDisclosure = false, children }: {
   disclosureFirst?: boolean;
   highlightDisclosure?: boolean;
+  children?: ReactNode;
 }) {
   const disclosure = (
     <p>{highlightDisclosure ? <span className="payment-disclosure">Disclosure</span> : "Disclosure"}: I&apos;m working with XOOZ on this one, and I do use it daily.</p>
@@ -43,8 +46,10 @@ export function PlacementComment({ disclosureFirst = false, highlightDisclosure 
       </div>
       <div className="reddit-placed-comment-body">
         {disclosureFirst && disclosure}
-        <p>For sales calls I start recording before the call and search the account name after. Last week I pulled a March call back in about ten seconds, which is the bit I did not expect to care about.</p>
-        <p>Ask me anything specific and I will answer honestly, including what it is bad at.</p>
+        {children ?? <>
+          <p>For sales calls I start recording before the call and search the account name after. Last week I pulled a March call back in about ten seconds, which is the bit I did not expect to care about.</p>
+          <p>Ask me anything specific and I will answer honestly, including what it is bad at.</p>
+        </>}
         {!disclosureFirst && disclosure}
       </div>
       <RedditActions comment />

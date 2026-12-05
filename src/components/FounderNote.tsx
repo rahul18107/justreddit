@@ -7,7 +7,7 @@ export function FounderNote() {
     <section
       id="why-i-built-this"
       aria-labelledby="founder-heading"
-      className="scroll-mt-16 border-t border-border"
+      className="scroll-mt-16"
     >
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <h2
@@ -17,7 +17,7 @@ export function FounderNote() {
           Why I built PaidReply
         </h2>
 
-        <div className="max-w-3xl text-[17px] leading-[1.85] text-[#b9b9b9] sm:text-xl">
+        <div className="text-[17px] leading-[1.85] text-[#b9b9b9] sm:text-xl">
             <p>
               Hey, I&apos;m{" "}
               <a href={profileUrl} target="_blank" rel="noopener noreferrer" aria-label="Rahul on X (opens in a new tab)" className="founder-person">
@@ -41,7 +41,10 @@ export function FounderNote() {
             <p className="mt-6">
               Last month I left three comments on Reddit. They pulled 10k views and more than 100 replies.
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-muted-dim">My own comments. Not a client&apos;s.</p>
+
+            <p className="mt-6">
+              My first post promoting a brand got me banned. I handled it irresponsibly, and that was my mistake. But the experience also showed me how powerful Reddit can be when you contribute responsibly.
+            </p>
 
             <p className="mt-6">Code is becoming free. Distribution still isn&apos;t.</p>
 
@@ -54,9 +57,21 @@ export function FounderNote() {
             </a>
         </div>
 
-        <p className="mt-10 border-t border-border pt-5 text-center text-xs leading-relaxed text-muted-dim sm:mt-12">
-          Verticality $1,500 monthly minimum. NeedMyLink from $150. PaidReply 2 placements for $50. Prices checked 29 Nov 2026.
-        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-4 gap-y-3 pt-5 text-center text-xs font-bold leading-relaxed text-muted sm:mt-12">
+          <span className="inline-flex items-center gap-2">
+            <Image src="/images/verticality-mark.png" alt="Verticality logo" width={24} height={24} className="shrink-0 rounded-md object-contain" />
+            <span>Verticality $1,500 monthly minimum.</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <Image src="/images/needmylink-mark.png" alt="NeedMyLink logo" width={24} height={24} className="shrink-0 rounded-md object-contain" />
+            <span>NeedMyLink from $150.</span>
+          </span>
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border-strong text-[9px] text-foreground">PR</span>
+            <span>PaidReply 2 placements for $50.</span>
+          </span>
+          <span>Prices checked 29 Nov 2026.</span>
+        </div>
       </div>
     </section>
   );

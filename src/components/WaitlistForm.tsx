@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WAITLIST_EVENT, type WaitlistRole, type WaitlistSelection } from "@/lib/waitlist";
+import "./WaitlistLayout.css";
+import { VenomButton } from "./VenomButton";
 
 export function WaitlistForm() {
   const [role, setRole] = useState<WaitlistRole>("brand");
@@ -43,8 +45,8 @@ export function WaitlistForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="mt-8 max-w-2xl">
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_auto]">
+    <form ref={formRef} onSubmit={onSubmit} className="waitlist-signup">
+      <div className="waitlist-signup-fields">
         <label htmlFor="waitlist-email" className="sr-only">Your email</label>
         <input
           id="waitlist-email"
@@ -57,20 +59,22 @@ export function WaitlistForm() {
           onChange={(event) => { setEmail(event.target.value); setSaved(false); setError(""); }}
           className="min-h-12 min-w-0 rounded-lg border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-dim"
         />
-        <label htmlFor="waitlist-role" className="sr-only">Your role</label>
-        <select
-          id="waitlist-role"
-          name="role"
-          value={role}
-          onChange={(event) => { setRole(event.target.value as WaitlistRole); setSaved(false); setError(""); }}
-          className="min-h-12 min-w-0 rounded-lg border border-border-strong bg-background px-4 py-3 text-base text-foreground scheme-dark"
-        >
-          <option value="brand">I&apos;m a brand</option>
-          <option value="creator">I&apos;m a creator</option>
-        </select>
-        <button type="submit" className="min-h-12 cursor-pointer rounded-lg bg-foreground px-6 py-3 text-sm font-semibold text-background transition hover:bg-white/90">
-          Join the waitlist
-        </button>
+        <fieldset className="waitlist-role-toggle">
+          <legend className="sr-only">Your role</legend>
+          {(["brand", "creator"] as const).map((option) => (
+            <label key={option}>
+              <input
+                type="radio"
+                name="role"
+                value={option}
+                checked={role === option}
+                onChange={() => { setRole(option); setSaved(false); setError(""); }}
+              />
+              <span>{option === "brand" ? "I'm a brand" : "I'm a creator"}</span>
+            </label>
+          ))}
+        </fieldset>
+        <VenomButton />
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted-dim">
         Tell us the subreddit you want in the email and we&apos;ll tell you straight whether we can staff it before you pay a rupee.

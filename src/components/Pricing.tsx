@@ -1,9 +1,10 @@
 ﻿import { WaitlistLink } from "@/components/WaitlistLink";
 import { packs } from "@/lib/launch";
+import "./PricingLayout.css";
 
 export function Pricing() {
   return (
-    <section id="pricing" aria-label="Placements for brands and creators" className="border-t border-border scroll-mt-20">
+    <section id="pricing" aria-label="Placements for brands and creators" className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="audience-bento">
           <article className="bento-card brand-bento">

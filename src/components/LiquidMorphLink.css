@@ -1,0 +1,108 @@
+.liquid-morph-button {
+  --liquid-blob-scale: 3.5;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--foreground);
+  color: var(--background);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.liquid-morph-button--nav {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.liquid-morph-button--hero {
+  display: flex;
+  width: max-content;
+  min-height: 48px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: #eee;
+  font-size: 12px;
+}
+
+.liquid-morph-button .liquid-morph-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.liquid-morph-button .liquid-morph-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.liquid-morph-button .liquid-morph-label {
+  position: relative;
+  z-index: 1;
+  transition: color 500ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.liquid-morph-button .liquid-morph-blob {
+  position: absolute;
+  bottom: -32px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--background);
+  transform: translateX(-50%) translateY(0) scale(0);
+  transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.liquid-morph-button .liquid-morph-blob:nth-child(1) {
+  left: 18%;
+}
+
+.liquid-morph-button .liquid-morph-blob:nth-child(2) {
+  left: 50%;
+  transition-delay: 50ms;
+}
+
+.liquid-morph-button .liquid-morph-blob:nth-child(3) {
+  left: 82%;
+  transition-delay: 100ms;
+}
+
+.liquid-morph-button:is(:hover, :focus-visible) .liquid-morph-blob {
+  transform: translateX(-50%) translateY(-200%) scale(var(--liquid-blob-scale));
+}
+
+.liquid-morph-button:is(:hover, :focus-visible) .liquid-morph-label {
+  color: var(--foreground);
+}
+
+.liquid-morph-button:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  .liquid-morph-button--hero {
+    --liquid-blob-scale: 7;
+    width: 100%;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-morph-button .liquid-morph-label,
+  .liquid-morph-button .liquid-morph-blob {
+    transition: none;
+  }
+}
