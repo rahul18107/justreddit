@@ -1,4 +1,4 @@
-# JustReddit
+# PaidReply
 
 A Next.js landing page for disclosed Reddit placements.
 
@@ -32,7 +32,7 @@ linked from the landing-page footer.
 
 The hero email field carries an email into the qualifying Brand / Creator form.
 The form currently saves qualified entries only in this browser's local storage
-under `justreddit_waitlist`. It is not connected to a shared database or email
+under `paidreply_waitlist`. It is not connected to a shared database or email
 service. The form displays this limitation and does not claim server delivery.
 A shared backend must be configured before collecting real waitlist entries.
 

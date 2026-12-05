@@ -64,11 +64,11 @@ export function HowItWorksVideo() {
         loop
         playsInline
         controls
-        aria-label="How JustReddit works — 20-second motion graphic"
+        aria-label="How PaidReply works — 20-second motion graphic"
         aria-describedby="how-video-description"
       >
         <source src="/videos/how-it-works.mp4" type="video/mp4" />
-        <a href="/videos/how-it-works.mp4">Watch how JustReddit works</a>
+        <a href="/videos/how-it-works.mp4">Watch how PaidReply works</a>
       </video>
       <p id="how-video-description" className="sr-only">
         Sample walkthrough: a brand chooses two placements for $50.

@@ -5,7 +5,7 @@ export type WaitlistSelection = {
   email?: string;
 };
 
-export const WAITLIST_EVENT = "justreddit:waitlist";
+export const WAITLIST_EVENT = "paidreply:waitlist";
 
 export function selectWaitlist(selection: WaitlistSelection) {
   window.dispatchEvent(new CustomEvent(WAITLIST_EVENT, { detail: selection }));

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "JustReddit — fund a brief, disclosed Reddit placements from creator accounts";
+export const alt = "PaidReply — fund a brief, disclosed Reddit placements from creator accounts";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -35,9 +35,9 @@ export default function OpenGraphImage() {
               fontWeight: 700,
             }}
           >
-            JR
+            PR
           </div>
-          <span style={{ fontSize: 28, fontFamily: "sans-serif", fontWeight: 600 }}>JustReddit</span>
+          <span style={{ fontSize: 28, fontFamily: "sans-serif", fontWeight: 600 }}>PaidReply</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 72, lineHeight: 1.05 }}>Reddit that sells.</div>

@@ -20,16 +20,16 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "JustReddit — Reddit marketplace for brands & creators",
+  title: "PaidReply — Reddit marketplace for brands & creators",
   description,
   openGraph: {
-    title: "JustReddit — Reddit marketplace for brands & creators",
+    title: "PaidReply — Reddit marketplace for brands & creators",
     description,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JustReddit — Reddit marketplace for brands & creators",
+    title: "PaidReply — Reddit marketplace for brands & creators",
     description,
   },
 };

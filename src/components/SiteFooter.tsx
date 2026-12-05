@@ -10,9 +10,9 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong text-[11px] font-bold">
-            JR
+            PR
           </span>
-          <span className="text-sm font-semibold">JustReddit</span>
+          <span className="text-sm font-semibold">PaidReply</span>
         </div>
         <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
           {links.map((link) => (
@@ -21,7 +21,7 @@ export function SiteFooter() {
             </a>
           ))}
         </nav>
-        <p className="text-xs text-muted-dim">© 2026 JustReddit. Reddit marketplace for brands &amp; creators.</p>
+        <p className="text-xs text-muted-dim">© 2026 PaidReply. Reddit marketplace for brands &amp; creators.</p>
       </div>
     </footer>
   );

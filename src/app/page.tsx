@@ -46,9 +46,9 @@ export default function Home() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="#top" className="flex items-center gap-2.5">
             <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong text-[11px] font-bold tracking-tight">
-              JR
+              PR
             </span>
-            <span className="text-[15px] font-semibold tracking-tight">JustReddit</span>
+            <span className="text-[15px] font-semibold tracking-tight">PaidReply</span>
           </a>
           <nav className="hidden items-center gap-8 text-sm text-muted md:flex">
             <a href="#how" className="transition hover:text-foreground">

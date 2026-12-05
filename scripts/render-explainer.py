@@ -1,4 +1,4 @@
-"""Render the original JustReddit motion graphic. Requires Pillow and FFmpeg."""
+"""Render the original PaidReply motion graphic. Requires Pillow and FFmpeg."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -79,8 +79,8 @@ def scene(index, t):
     d = ImageDraw.Draw(im)
     # An airy, fixed frame holds the four moving product moments together.
     box(d, (48, 34, 84, 70), BG, 9, "#464646")
-    text(d, (66, 51), "JR", 14, WHITE, "bold", "mm")
-    text(d, (96, 42), "JustReddit", 19, WHITE, "bold")
+    text(d, (66, 51), "PR", 14, WHITE, "bold", "mm")
+    text(d, (96, 42), "PaidReply", 19, WHITE, "bold")
     text(d, (1230, 49), "SAMPLE WALKTHROUGH", 13, MUTED, anchor="rm")
     d.line((48, 90, 1232, 90), fill="#202020")
 

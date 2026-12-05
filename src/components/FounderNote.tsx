@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 
 const profileUrl = "https://x.com/not_rahul_";
 
@@ -14,7 +14,7 @@ export function FounderNote() {
           id="founder-heading"
           className="mb-10 font-serif text-4xl tracking-tight sm:mb-12 sm:text-5xl"
         >
-          Why I built JustReddit
+          Why I built PaidReply
         </h2>
 
         <div className="max-w-3xl text-[17px] leading-[1.85] text-[#b9b9b9] sm:text-xl">
@@ -23,7 +23,7 @@ export function FounderNote() {
               <a href={profileUrl} target="_blank" rel="noopener noreferrer" aria-label="Rahul on X (opens in a new tab)" className="founder-person">
                 <Image
                   src="/images/rahul-x-profile.jpg"
-                  alt="Rahul, the builder of JustReddit"
+                  alt="Rahul, the builder of PaidReply"
                   width={46}
                   height={46}
                   sizes="46px"
@@ -55,7 +55,7 @@ export function FounderNote() {
         </div>
 
         <p className="mt-10 border-t border-border pt-5 text-center text-xs leading-relaxed text-muted-dim sm:mt-12">
-          Verticality $1,500 monthly minimum. NeedMyLink from $150. JustReddit 2 placements for $50. Prices checked 29 Nov 2026.
+          Verticality $1,500 monthly minimum. NeedMyLink from $150. PaidReply 2 placements for $50. Prices checked 29 Nov 2026.
         </p>
       </div>
     </section>

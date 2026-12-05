@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WAITLIST_EVENT, type WaitlistRole, type WaitlistSelection } from "@/lib/waitlist";
@@ -31,10 +31,11 @@ export function WaitlistForm() {
     setError("");
     setSaved(false);
     try {
-      const stored = JSON.parse(localStorage.getItem("justreddit_waitlist") || "[]");
+      // Preserve browser signups saved before the PaidReply rename.
+      const stored = JSON.parse(localStorage.getItem("paidreply_waitlist") || localStorage.getItem("justreddit_waitlist") || "[]");
       const previous = Array.isArray(stored) ? stored : [];
       const entry = { email: email.trim(), role, at: new Date().toISOString() };
-      localStorage.setItem("justreddit_waitlist", JSON.stringify([...previous, entry]));
+      localStorage.setItem("paidreply_waitlist", JSON.stringify([...previous, entry]));
       setSaved(true);
     } catch {
       setError("Your browser could not save your details. Please allow browser storage and try again.");
