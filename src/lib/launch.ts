@@ -1,9 +1,15 @@
-// Fill these in when pricing and launch supply are confirmed.
+/** Starter placements are $25 each; the five-placement pack is $100. Founding creators keep 95% for life. */
+export const PLACEMENT_PRICE = 25;
+export const PLATFORM_SHARE_LABEL = "5%";
+
+export const packs = {
+  starter: { name: "Starter", placements: 2, price: 2 * PLACEMENT_PRICE },
+  five: { name: "Pack of 5", placements: 5, price: 100 },
+  custom: { name: "Custom", startingPrice: 25 },
+} as const;
+
 export const launch = {
-  openingMonth: null as string | null,
-  firstSubredditsDate: null as string | null,
+  /** Only list subreddits that already have vetted creators. Empty = none staffed yet. */
   liveSubreddits: [] as string[],
-  fivePlacementPrice: 100 as number | null,
-  customMinimumPlacements: null as number | null,
-  customStartingPrice: null as number | null,
+  onboardDate: "December 15, 2026",
 };

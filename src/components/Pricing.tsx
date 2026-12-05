@@ -1,60 +1,48 @@
-import { WaitlistLink } from "@/components/WaitlistLink";
-import { launch } from "@/lib/launch";
-
-const money = (amount: number | null) => amount === null ? "To be announced" : `$${amount}`;
+﻿import { WaitlistLink } from "@/components/WaitlistLink";
+import { packs } from "@/lib/launch";
 
 export function Pricing() {
-  const packs = [
-    { name: "Starter", quantity: "2 placements", price: "$50" },
-    { name: "Pack of 5", quantity: "5 placements", price: money(launch.fivePlacementPrice) },
-    {
-      name: "Custom",
-      quantity: launch.customMinimumPlacements === null
-        ? "Placements in a subreddit of your choice"
-        : `${launch.customMinimumPlacements}+ placements · your choice of subreddit`,
-      price: launch.customStartingPrice === null ? "From: to be announced" : `From ${money(launch.customStartingPrice)}`,
-    },
-  ];
-
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <h2 id="pricing-heading" className="pricing-heading text-center font-serif tracking-tight">Pick a side to join.</h2>
-        <p className="pricing-subtitle text-center text-muted">
-          {launch.openingMonth ? `Both open in ${launch.openingMonth}.` : "Both open in a month to be announced."}
-        </p>
-        <p className="mx-auto mt-5 max-w-xl text-center text-sm leading-relaxed text-muted">
-          A placement is one creator comment in one existing thread.
-        </p>
-        <div className="pricing-panel">
-          <div className="pricing-brand" aria-labelledby="brand-pricing-heading">
-            <h3 id="brand-pricing-heading" className="pricing-role-label">Brand</h3>
-            <dl className="pricing-rows">
-              {packs.map((pack) => (
-                <div key={pack.name} className="pricing-row">
-                  <dt><span className="pricing-pack-name">{pack.name}</span><span className="pricing-pack-quantity">{pack.quantity}</span></dt>
-                  <dd className={pack.name === "Custom" ? "pricing-pending-price" : "pricing-pack-price"}>
-                    {pack.name === "Custom" ? (
-                      <button type="button" className="pricing-book-call" disabled title="Call booking coming soon">Book a call</button>
-                    ) : pack.price}
-                  </dd>
+    <section id="pricing" aria-label="Placements for brands and creators" className="border-t border-border scroll-mt-20">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="audience-bento">
+          <article className="bento-card brand-bento">
+            <p className="bento-role">For brands</p>
+            <h3 className="font-serif">Be in the thread your buyer reads.</h3>
+            <p className="bento-intro">Real accounts with history there. Live threads. Your account never posts.</p>
+
+            <div className="tier-grid">
+              {[packs.starter, packs.five].map(pack => (
+                <div className="tier-card" key={pack.name}>
+                  <span>{pack.name}</span>
+                  <strong>${pack.price}</strong>
+                  <span className="tier-detail">{pack.placements} placements</span>
                 </div>
               ))}
-            </dl>
-            <WaitlistLink role="brand" className="pricing-cta pricing-cta-secondary">Join the waitlist as a brand</WaitlistLink>
-          </div>
-          <div className="pricing-creator" aria-labelledby="creator-pricing-heading">
-            <h3 id="creator-pricing-heading" className="pricing-role-label">Creator</h3>
-            <p className="pricing-creator-share">Creators keep <span className="font-serif">95%</span></p>
-            <p className="pricing-creator-cost"><span className="font-serif">$0</span> to join</p>
-            <ul className="pricing-features">
-              <li>Paid only after 48 hours live</li>
-              <li>Choose your placements</li>
-              <li>Use your own Reddit account</li>
-              <li>Disclose every paid partnership</li>
-            </ul>
-            <WaitlistLink role="creator" className="pricing-cta">Join the waitlist as a creator</WaitlistLink>
-          </div>
+            </div>
+            <p className="placement-explainer">One comment in one live thread.</p>
+
+            <WaitlistLink role="brand" className="pricing-cta">
+              Get placements <span aria-hidden="true">&rarr;</span>
+            </WaitlistLink>
+          </article>
+
+          <article className="bento-card creator-bento">
+            <span className="founding-creator-badge">Founding 50, 95% for life.</span>
+            <p className="bento-role">For creators</p>
+            <h3 className="font-serif">Earn from the answers you write.</h3>
+            <div className="earnings-display">95<span>%</span></div>
+            <p className="earnings-caption">of each placement</p>
+            <p className="creator-standard-terms">The first 50 approved creators keep 95% for life. After the first 50, creators keep 80%.</p>
+            <div className="creator-metrics">
+              <div><span>$0</span><small>to join</small></div>
+              <div><small>Paid after</small><span>48h live</span></div>
+            </div>
+
+            <WaitlistLink role="creator" className="pricing-cta pricing-cta-secondary">
+              Become a creator <span aria-hidden="true">&rarr;</span>
+            </WaitlistLink>
+          </article>
         </div>
       </div>
     </section>

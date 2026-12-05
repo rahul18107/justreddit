@@ -73,8 +73,8 @@ export function HowItWorksVideo() {
       <p id="how-video-description" className="sr-only">
         Sample walkthrough: a brand chooses two placements for $50.
         Each placement is one creator comment in an existing thread, with a paid partnership disclosure.
-        Creators keep 95% and are paid only after the placement stays live for 48 hours.
-        A placement removed inside 48 hours is fully refunded to the brand, with no creator payout.
+        The brand card is charged when the placement goes live — nothing upfront — and refunded if removed inside 48 hours.
+        Creators keep 95 percent of each placement and are paid only after 48 hours live.
         The brand account never posts. This video has no audio.
       </p>
     </>

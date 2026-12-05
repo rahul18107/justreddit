@@ -4,15 +4,16 @@ A Next.js landing page for disclosed Reddit placements.
 
 ## Production preview
 
-Run `npm run build`, then `npm run start`. Open http://localhost:3000.
+Run `npm run build`, then `npm run start -- --port 3100`. Open http://localhost:3100.
 The production server does not include the Next.js development overlay.
 Use `npm run dev` only when actively developing.
 
 ## Launch details
 
-Confirmed launch month, subreddit availability, five-placement pricing, and custom
-pack details belong in `src/lib/launch.ts`. Unconfirmed values display as
-"To be announced" rather than presenting invented availability or prices.
+Launch dates, staffed subreddit availability, and pack prices live in
+`src/lib/launch.ts`. Only list subreddits with confirmed vetted creators.
+Starter is $50 for two placements; the pack of five is $100. Founding creators keep 95% of each placement's price.
+Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for absolute social image URLs.
 
 ## Waitlist
 

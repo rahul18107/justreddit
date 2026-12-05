@@ -85,9 +85,9 @@ def scene(index, t):
     d.line((48, 90, 1232, 90), fill="#202020")
 
     title_y = 158 + 16 * (1-ease(t / .8))
-    titles = ["Your brief. A disclosed placement.", "The right creators, connected.", "Their voice. Partnership disclosed.", "48 hours live. Balance paid."]
+    titles = ["Your brief. A disclosed placement.", "The right creators, connected.", "Their voice. Partnership disclosed.", "48 hours live. Creator paid."]
     text(d, (640, title_y), titles[index], 47, WHITE, "serif", "mm")
-    labels = ["01 / HALF UP FRONT", "02 / ONE PLACEMENT PER CREATOR", "03 / ONE EXISTING THREAD", "04 / CONFIRM DELIVERY"]
+    labels = ["01 / NOTHING CHARGED UPFRONT", "02 / ONE PLACEMENT PER CREATOR", "03 / ONE EXISTING THREAD", "04 / CONFIRM DELIVERY"]
     text(d, (640, 219), labels[index], 13, MUTED, anchor="mm")
     lift = 30 * (1-ease((t-.15) / .8))
     layer = Image.new("RGB", (W, H), BG)
@@ -97,14 +97,14 @@ def scene(index, t):
         box(c, (330, 278, 950, 575))
         text(c, (362, 303), "Sample brief", 17, MUTED)
         text(c, (362, 340), "Answer an existing thread.", 25, WHITE, "bold")
-        pill(c, 362, 391, "r/SaaS", True)
-        pill(c, 462, 391, "r/startups")
+        pill(c, 362, 391, "Target subreddit", True)
+        pill(c, 552, 391, "Existing thread")
         c.line((362, 450, 918, 450), fill=LINE)
         text(c, (362, 473), "$50", 35, WHITE, "bold")
         text(c, (454, 490), "2 placements", 18, MUTED)
         funded = t > 2.8
         box(c, (716, 479, 918, 531), WHITE, 26, WHITE)
-        text(c, (817, 504), "First half paid" if funded else "Pay $25 upfront", 17, BG, "bold", "mm")
+        text(c, (817, 504), "Brief ready" if funded else "Prepare brief", 17, BG, "bold", "mm")
         p = ease((t-1.4)/1.2)
         cursor(c, 980-115*p, 580-65*p, 2.7 < t < 2.95)
         if funded:
@@ -119,8 +119,8 @@ def scene(index, t):
         arrow(c, (352, 397), (545, 353), (t*.5) % 1)
         arrow(c, (352, 450), (545, 498), (t*.5+.5) % 1)
         for j, (name, sub, karma, initials) in enumerate([
-            ("u/samplecreator1", "r/SaaS", "42k sample karma", "s1"),
-            ("u/samplecreator2", "r/startups", "18k sample karma", "s2"),
+            ("Vetted creator", "Target subreddit", "Illustration only", "C"),
+            ("Vetted creator", "Target subreddit", "Illustration only", "C"),
         ]):
             offset = 24 * (1-ease((t-.3-j*.25)/.9))
             y = 294+j*145+offset
@@ -128,7 +128,7 @@ def scene(index, t):
             avatar(c, 595, y+47, initials)
             text(c, (638, y+24), name, 22, WHITE, "bold")
             text(c, (638, y+56), karma, 14, MUTED)
-            text(c, (638, y+81), f"{sub} / 1 placement / $25", 15, MUTED)
+            text(c, (638, y+81), "1 placement / creator keeps 95%", 15, MUTED)
             if t > 1.4+j*.6:
                 c.ellipse((1036, y+38, 1064, y+66), fill="#292929")
                 check(c, 1050, y+52, ease((t-1.4-j*.6)/.4), size=10)
@@ -136,8 +136,8 @@ def scene(index, t):
     elif index == 2:
         box(c, (300, 278, 980, 577))
         avatar(c, 350, 323, "s1", 20)
-        text(c, (386, 298), "r/SaaS", 21, WHITE, "bold")
-        text(c, (386, 331), "u/samplecreator1 · Existing thread", 15, MUTED)
+        text(c, (386, 298), "Existing thread", 21, WHITE, "bold")
+        text(c, (386, 331), "Illustration / creator's own account", 15, MUTED)
         text(c, (336, 379), "Paid partnership: I’m working with this brand.", 22, WHITE, "bold")
         for j, width in enumerate([558, 514, 385]):
             p = ease((t-.6-j*.28)/1.1)
@@ -145,8 +145,8 @@ def scene(index, t):
                 c.rounded_rectangle((336, 435+j*20, 336+width*p, 441+j*20), 3, fill="#424242" if j == 0 else "#2d2d2d")
         c.line((336, 512, 944, 512), fill=LINE)
         text(c, (341, 531), "↑", 22, ACCENT, "bold")
-        text(c, (370, 534), str(round(128*ease((t-1.7)/2))), 17, WHITE)
-        text(c, (435, 534), "↗   Share", 17, MUTED)
+        text(c, (370, 534), "Disclosed placement", 17, WHITE)
+        text(c, (610, 534), "Charged on go-live", 15, MUTED)
         if t > 2:
             pill(c, 810, 528, "Published", True)
 
@@ -155,21 +155,21 @@ def scene(index, t):
         box(c, (634, 290, 1072, 569))
         text(c, (240, 315), "DELIVERY", 13, MUTED)
         text(c, (240, 352), "2 placements / 48h live", 24, WHITE, "bold")
-        for j, label in enumerate(["r/SaaS / 1 placement", "r/startups / 1 placement"]):
+        for j, label in enumerate(["Placement 1 / verified", "Placement 2 / verified"]):
             y = 414+j*64
             box(c, (240, y, 574, y+48), "#181818", 9)
             text(c, (257, y+11), label, 17, MUTED)
             check(c, 550, y+24, ease((t-.6-j*.3)/.5), size=10)
         text(c, (670, 315), "CREATOR PAYOUT", 13, MUTED)
-        text(c, (670, 348), "$47.50", 58, WHITE, "serif")
+        text(c, (670, 348), "95%", 58, WHITE, "serif")
         text(c, (674, 431), "After the 48-hour delivery check.", 18, MUTED)
         c.rounded_rectangle((674, 485, 1032, 493), 4, fill="#303030")
         fill = 340*ease((t-.5)/1.5)
         if fill > 8:
             c.rounded_rectangle((674, 485, 674+fill, 493), 4, fill=WHITE)
-        text(c, (674, 516), "Creators $47.50", 15, WHITE)
-        text(c, (1032, 516), "Fee $2.50", 15, MUTED, anchor="ra")
-        text(c, (640, 592), "$25 balance at 48h · Full refund if removed inside 48h", 14, MUTED, anchor="mm")
+        text(c, (674, 516), "Per placement", 15, WHITE)
+        text(c, (1032, 516), "Platform 5%", 15, MUTED, anchor="ra")
+        text(c, (640, 592), "Charged on go-live / Automatic full refund if removed inside 48h", 14, MUTED, anchor="mm")
 
     im.paste(layer.crop((0, 260, W, 610)), (0, 260+round(lift)))
     d = ImageDraw.Draw(im)

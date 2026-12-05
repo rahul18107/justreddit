@@ -9,7 +9,7 @@ export function WaitlistLink({ role, className, children }: {
   children: ReactNode;
 }) {
   return (
-    <a href="#waitlist" className={className} onClick={() => selectWaitlist({ role })}>
+    <a href="#waitlist" className={className} onClick={(event) => { event.preventDefault(); selectWaitlist({ role }); }}>
       {children}
     </a>
   );

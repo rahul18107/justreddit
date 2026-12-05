@@ -97,7 +97,7 @@ export function FounderNote() {
               Disclosed partnerships that respect community rules.
             </li>
             <li>
-              <strong>Fair.</strong> Creators keep 95% and get paid only after 48 hours live — with a brand refund if a placement is removed sooner.
+              <strong>Fair.</strong> Brands are charged when a placement goes live. Creators keep 95% and get paid only after 48 hours live — with an automatic refund if a placement is removed sooner.
             </li>
           </ol>
 

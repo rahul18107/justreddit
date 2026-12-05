@@ -15,10 +15,23 @@ const instrument = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
+const description =
+  "Fund a brief, and vetted Reddit creators answer existing threads from their own accounts, with every paid partnership disclosed. $50 for 2 placements.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: "JustReddit — Reddit marketplace for brands & creators",
-  description:
-    "Brands fund a brief. Vetted Reddit creators deliver disclosed placements in existing threads, in their own voice. Join the waitlist. Starter: 2 placements for $50.",
+  description,
+  openGraph: {
+    title: "JustReddit — Reddit marketplace for brands & creators",
+    description,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "JustReddit — Reddit marketplace for brands & creators",
+    description,
+  },
 };
 
 export default function RootLayout({
@@ -27,13 +40,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${outfit.variable} ${instrument.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
-      </body>
+    <html lang="en" className={`${outfit.variable} ${instrument.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
     </html>
   );
 }
