@@ -7,32 +7,35 @@ import { HeroWaitlist } from "@/components/HeroWaitlist";
 import { PaymentTerms } from "@/components/PaymentTerms";
 import { WaitlistLink } from "@/components/WaitlistLink";
 import { SiteFooter } from "@/components/SiteFooter";
-import { launch } from "@/lib/launch";
 
 const faqs = [
   {
-    q: "Is this against Reddit’s rules?",
-    a: "Creators use their own accounts, disclose the partnership, and follow subreddit rules. Your brand account never posts.",
+    q: "Is this against Reddit's rules?",
+    a: "Creators use their own accounts, disclose the partnership on the first line, and follow each subreddit's rules. Your brand account never posts and never comments.",
+  },
+  {
+    q: "What subreddits can you do?",
+    a: "Tell us the subreddit in your waitlist email. If we can't staff it, we say so before you pay and you don't join that thread.",
+  },
+  {
+    q: "What if there's no good thread to answer?",
+    a: "We don't invent one. You name the subreddit, we find threads where buyers are already asking, and if there isn't one we refund the placement instead of forcing a comment.",
+  },
+  {
+    q: "How long until my placements go live?",
+    a: "The creator is agreed first, then a thread is chosen with you, then the comment goes up within 3 days of payment. If that slips past 3 days, you get the placement back.",
   },
   {
     q: "What happens if a comment gets removed?",
-    a: "If a placement is removed inside 48 hours, the brand gets a full refund and the creator is not paid for that placement.",
-  },
-  {
-    q: "What does $50 get a brand?",
-    a: "Two disclosed replies, each in one relevant existing thread.",
-  },
-  {
-    q: "When am I charged?",
-    a: "You pay before we start. $50 for two placements, $100 for five. Nothing is charged mid-way.",
+    a: "Removed inside 48 hours, the placement is refunded in full and the creator isn't paid for it. Removed after 48 hours, it comes back as one replacement placement.",
   },
   {
     q: "How do creators get paid?",
-    a: "Creators receive their share after a placement stays live for 48 hours. A removal inside that window means a full brand refund and no creator payout.",
+    a: "They keep 95% and are paid 48 hours after a placement stays live. The first 50 approved creators keep that rate for life.",
   },
   {
-    q: "Can brands post from the creator’s account?",
-    a: "No. Creators keep their logins and publish every placement themselves.",
+    q: "Can brands post from the creator's account?",
+    a: "No. Creators keep their logins and publish every placement themselves. Handing over an account gets the account banned and that's the end of both businesses.",
   },
 ];
 
@@ -104,20 +107,12 @@ export default function Home() {
         <PaymentTerms />
         <FounderNote />
 
-        <section id="waitlist" className="border-t border-border">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-2 lg:items-center">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-dim">Waitlist</p>
-              <h2 className="mt-3 font-serif text-4xl tracking-tight sm:text-5xl">Early access</h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
-                {launch.liveSubreddits.length > 0
-                  ? `Live subreddits: ${launch.liveSubreddits.join(", ")}`
-                  : "Live subreddits: none staffed yet."}
-              </p>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-dim">
-                Brands and creators onboard from {launch.onboardDate}.
-              </p>
-            </div>
+        <section id="waitlist" aria-labelledby="waitlist-heading" className="border-t border-border">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
+            <h2 id="waitlist-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
+            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+              Brands and creators start on December 15, 2026.
+            </p>
             <WaitlistForm />
           </div>
         </section>
