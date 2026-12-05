@@ -2,18 +2,31 @@
 
 A Next.js landing page for disclosed Reddit placements.
 
+This repository contains only the landing page and its local waitlist form.
+Pricing, payment terms, and product mockups are display-only landing-page content;
+there is no checkout, payment processing, account system, or database backend.
+
 ## Production preview
 
-Run `npm run build`, then `npm run start -- --port 3100`. Open http://localhost:3100.
+Run `npm run build`, then `npm run start`. Open http://localhost:3000.
 The production server does not include the Next.js development overlay.
 Use `npm run dev` only when actively developing.
 
 ## Launch details
 
-Launch dates, staffed subreddit availability, and pack prices live in
-`src/lib/launch.ts`. Only list subreddits with confirmed vetted creators.
-Starter is $50 for two placements; the pack of five is $100. Founding creators keep 95% of each placement's price.
-Set `NEXT_PUBLIC_SITE_URL` to the deployed origin for absolute social image URLs.
+Launch dates, staffed subreddits, and pack prices belong in `src/lib/launch.ts`.
+Starter is $50 for two placements; the pack of five is $100.
+
+## Vercel deployment
+
+Use the Next.js framework preset, install with `npm ci`, and build with
+`npm run build`. Keep the default `.next` output directory. This landing page
+does not require Stripe or Supabase environment variables.
+
+The `/account`, `/login`, `/brands`, `/creators`, `/orders`, authentication,
+and payment API routes are intentionally absent. Do not restore those routes
+when preparing a deployment. Terms, privacy, and refunds pages are static pages
+linked from the landing-page footer.
 
 ## Waitlist
 
