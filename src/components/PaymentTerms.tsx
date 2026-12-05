@@ -1,4 +1,5 @@
 import { PlacementComment, RedditActions } from "@/components/FirstPlacements";
+import { RedditAvatar } from "./RedditAvatar";
 import "./PaymentCheck.css";
 
 const reviewTitle = "Used [BRAND] for [X months] for [use case]. Honest thoughts, including what I didn't like (affiliate disclosure inside)";
@@ -17,10 +18,10 @@ function CheckRedditPost({ removed }: { removed: boolean }) {
     <article className={`payment-check-card${removed ? " payment-check-removed" : ""}`} aria-label={removed ? "Removed Reddit post" : "Live Reddit post"}>
       <div className="payment-check-post" tabIndex={0} role="region" aria-labelledby={titleId}>
         <header className="payment-check-post-header">
-          <span className="payment-check-community-avatar" aria-hidden="true">r/</span>
+          <RedditAvatar kind="community" className="payment-check-community-avatar" />
           <div className="payment-check-post-meta">
             <p><strong>r/SaaS</strong><span> · 3 hr ago</span></p>
-            <p>u/quiet_ledger</p>
+            <p className="reddit-author-meta"><RedditAvatar kind="creator" className="reddit-inline-author-avatar" />u/quiet_ledger</p>
           </div>
           <span className="payment-check-more" aria-hidden="true">•••</span>
         </header>
@@ -36,7 +37,7 @@ function CheckRedditPost({ removed }: { removed: boolean }) {
       </div>
       <div className="payment-check-post-actions"><RedditActions /></div>
       <footer className="payment-check-footer">
-        <span className="payment-check-avatar" aria-hidden="true" />
+        <RedditAvatar kind="creator" className="payment-check-avatar" />
         <span className="payment-check-username">u/quiet_ledger</span>
         <span className="payment-check-state">{removed ? "Removed · refunded in full" : "Live · creator paid 95%"}</span>
       </footer>

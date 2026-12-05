@@ -1,4 +1,5 @@
 import { FirstPlacements } from "@/components/FirstPlacements";
+import { BrandLogo } from "@/components/BrandLogo";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { HowItWorksVideo } from "@/components/HowItWorksVideo";
 import { FounderNote } from "@/components/FounderNote";
@@ -6,7 +7,6 @@ import { Pricing } from "@/components/Pricing";
 import { HeroWaitlist } from "@/components/HeroWaitlist";
 import { LiquidMorphLink } from "@/components/LiquidMorphLink";
 import { PaymentTerms } from "@/components/PaymentTerms";
-import { WaitlistLink } from "@/components/WaitlistLink";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const faqs = [
@@ -46,9 +46,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="#top" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong text-[11px] font-bold tracking-tight">
-              PR
-            </span>
+            <BrandLogo />
             <span className="text-[15px] font-semibold tracking-tight">PaidReply</span>
           </a>
           <nav className="hidden items-center gap-8 text-sm text-muted md:flex">
@@ -129,24 +127,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section>
-          <div className="relative overflow-hidden px-5 py-24 text-center sm:px-8 sm:py-32">
-            <div className="dot-grid pointer-events-none absolute inset-0 opacity-30" />
-            <h2 className="relative font-serif text-4xl tracking-tight sm:text-5xl md:text-6xl">
-              Brands pay.
-              <br />
-              <span className="italic text-muted">Creators answer.</span>
-            </h2>
-            <p className="relative mx-auto mt-5 max-w-md text-muted">
-              One brief. Relevant placements. Every paid partnership disclosed.
-            </p>
-            <WaitlistLink
-              className="relative mt-9 inline-flex h-12 items-center justify-center rounded-full bg-foreground px-8 text-sm font-semibold text-background transition hover:bg-white/90"
-            >
-              Join the waitlist
-            </WaitlistLink>
-          </div>
-        </section>
       </main>
 
       <SiteFooter />

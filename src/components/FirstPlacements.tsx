@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RedditAvatar } from "./RedditAvatar";
 
 function RedditIcon({ name }: { name: "up" | "down" | "comment" | "share" | "repost" | "search" | "award" }) {
   const paths = {
@@ -38,9 +39,7 @@ export function PlacementComment({ disclosureFirst = false, highlightDisclosure 
   return (
     <article className="reddit-placed-comment" aria-label="Comment by u/quiet_ledger">
       <div className="reddit-placed-comment-meta">
-        <span className="reddit-comment-avatar" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="m16 10 2-6 6 2" stroke="currentColor" strokeWidth="1.5" /><circle cx="25" cy="6" r="2" fill="currentColor" /><circle cx="6" cy="17" r="3" fill="currentColor" /><circle cx="26" cy="17" r="3" fill="currentColor" /><ellipse cx="16" cy="19" rx="11" ry="8" fill="currentColor" /><circle cx="12" cy="18" r="1.5" fill="#3b3b3b" /><circle cx="20" cy="18" r="1.5" fill="#3b3b3b" /><path d="M12 23c2 1.5 6 1.5 8 0" stroke="#3b3b3b" strokeWidth="1.5" strokeLinecap="round" /></svg>
-        </span>
+        <RedditAvatar kind="creator" className="reddit-comment-avatar" />
         <strong>u/quiet_ledger</strong>
         <span>· 2 hr ago</span>
       </div>
@@ -73,10 +72,10 @@ export function FirstPlacements() {
               <span className="reddit-back" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m12 5-7 7 7 7M5 12h15" /></svg>
               </span>
-              <span className="reddit-community-avatar" aria-hidden="true">r/</span>
+              <RedditAvatar kind="community" className="reddit-community-avatar" />
               <div className="reddit-post-meta">
                 <p><strong>r/SaaS</strong><span> · 3 hr ago</span></p>
-                <p>u/tomasbuilds</p>
+                <p className="reddit-author-meta"><RedditAvatar kind="author" className="reddit-inline-author-avatar" />u/tomasbuilds</p>
               </div>
               <span className="reddit-more" aria-hidden="true">•••</span>
             </div>

@@ -1,0 +1,21 @@
+.reddit-illustration-avatar {
+  display: block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.reddit-illustration-avatar.reddit-community-avatar {
+  transform: none;
+}
+
+.reddit-author-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reddit-illustration-avatar.reddit-inline-author-avatar {
+  width: 14px;
+  height: 14px;
+}

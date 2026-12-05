@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BrandLogo } from "./BrandLogo";
 
 export function LegalPage({
   title,
@@ -13,9 +14,7 @@ export function LegalPage({
       <header className="sticky top-0 z-50 border-b border-white/5 bg-black/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong text-[11px] font-bold tracking-tight">
-              PR
-            </span>
+            <BrandLogo />
             <span className="text-[15px] font-semibold tracking-tight">PaidReply</span>
           </Link>
           <Link

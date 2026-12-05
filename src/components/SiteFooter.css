@@ -1,0 +1,115 @@
+.site-footer {
+  overflow: hidden;
+  background: var(--background);
+}
+
+.site-footer-inner {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 36px 32px 0;
+}
+
+.site-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.site-footer-credit,
+.site-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-footer-credit > a {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.site-footer-links {
+  gap: 24px;
+}
+
+.site-footer-meta a {
+  transition: color 180ms ease;
+}
+
+.site-footer-meta a:hover {
+  color: var(--foreground);
+}
+
+.site-footer-meta a:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 5px;
+}
+
+.site-footer-wordmark {
+  margin-top: 64px;
+  height: 0.72em;
+  overflow: hidden;
+  padding-top: 0.12em;
+  color: var(--foreground);
+  font-family: var(--font-instrument), "Times New Roman", serif;
+  font-size: clamp(72px, 27cqw, 410px);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.site-footer-letter {
+  display: inline-block;
+}
+
+.site-footer-wordmark[data-reveal="waiting"] .site-footer-letter {
+  opacity: 0;
+  transform: translateY(36%);
+}
+
+.site-footer-wordmark[data-reveal="visible"] .site-footer-letter {
+  animation: footer-letter-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--letter-index) * 65ms);
+}
+
+@keyframes footer-letter-rise {
+  from { opacity: 0; transform: translateY(36%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .site-footer-inner {
+    padding: 28px 20px 0;
+  }
+
+  .site-footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    font-size: 12px;
+  }
+
+  .site-footer-links {
+    gap: 20px;
+  }
+
+  .site-footer-wordmark {
+    margin-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer-wordmark .site-footer-letter {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

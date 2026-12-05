@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BrandLogo } from "./BrandLogo";
 
 const profileUrl = "https://x.com/not_rahul_";
 
@@ -22,7 +23,7 @@ export function FounderNote() {
               Hey, I&apos;m{" "}
               <a href={profileUrl} target="_blank" rel="noopener noreferrer" aria-label="Rahul on X (opens in a new tab)" className="founder-person">
                 <Image
-                  src="/images/rahul-x-profile.jpg"
+                  src="/images/rahul-profile.png"
                   alt="Rahul, the builder of PaidReply"
                   width={46}
                   height={46}
@@ -67,7 +68,7 @@ export function FounderNote() {
             <span>NeedMyLink from $150.</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-border-strong text-[9px] text-foreground">PR</span>
+            <BrandLogo size={24} />
             <span>PaidReply 2 placements for $50.</span>
           </span>
           <span>Prices checked 29 Nov 2026.</span>
