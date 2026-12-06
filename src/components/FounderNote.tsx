@@ -13,7 +13,7 @@ export function FounderNote() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <h2
           id="founder-heading"
-          className="mb-10 font-serif text-4xl tracking-tight sm:mb-12 sm:text-5xl"
+          className="mb-10 font-heading text-4xl tracking-tight sm:mb-12 sm:text-5xl"
         >
           Why I built PaidReply
         </h2>

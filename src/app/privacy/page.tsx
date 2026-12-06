@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <p>
         PaidReply collects only what we need to run the waitlist and, later, placements and payouts.
       </p>
-      <h2 className="pt-4 font-serif text-2xl text-foreground">What we collect</h2>
+      <h2 className="pt-4 font-heading text-2xl text-foreground">What we collect</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>
           <strong className="text-foreground">Brands:</strong> brand or product name, work email, promotion URL, target
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           this device until a shared backend is connected
         </li>
       </ul>
-      <h2 className="pt-4 font-serif text-2xl text-foreground">Why we collect it</h2>
+      <h2 className="pt-4 font-heading text-2xl text-foreground">Why we collect it</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>To contact you about early access and onboarding</li>
         <li>To match brands with creators in the right communities</li>
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
       <p>
         Questions: reach out via the contact path listed on the site or the founder profile linked from the homepage.
       </p>
-      <h2 className="pt-4 font-serif text-2xl text-foreground">Current storage and deletion</h2>
+      <h2 className="pt-4 font-heading text-2xl text-foreground">Current storage and deletion</h2>
       <p>
         The current form saves submitted details only in this browser, under paidreply_waitlist.
         It does not send them to a shared waitlist, database, or email service. Clear this site&apos;s browser data

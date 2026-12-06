@@ -1,4 +1,4 @@
-﻿import { WaitlistLink } from "@/components/WaitlistLink";
+import { WaitlistLink } from "@/components/WaitlistLink";
 import { packs } from "@/lib/launch";
 import "./PricingLayout.css";
 
@@ -9,7 +9,7 @@ export function Pricing() {
         <div className="audience-bento">
           <article className="bento-card brand-bento">
             <p className="bento-role">For brands</p>
-            <h3 className="font-serif">Be in the thread your buyer reads.</h3>
+            <h3 className="font-heading">Be in the thread your buyer reads.</h3>
             <p className="bento-intro">Real accounts with history there. Live threads. Your account never posts.</p>
 
             <div className="tier-grid">
@@ -31,7 +31,7 @@ export function Pricing() {
           <article className="bento-card creator-bento">
             <span className="founding-creator-badge">Founding 50, 95% for life.</span>
             <p className="bento-role">For creators</p>
-            <h3 className="font-serif">Earn from the answers you write.</h3>
+            <h3 className="font-heading">Earn from the answers you write.</h3>
             <div className="earnings-display">95<span>%</span></div>
             <p className="earnings-caption">of each placement</p>
             <p className="creator-standard-terms">The first 50 approved creators keep 95% for life. After the first 50, creators keep 80%.</p>

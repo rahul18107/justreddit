@@ -57,9 +57,9 @@
   overflow: hidden;
   padding-top: 0.12em;
   color: var(--foreground);
-  font-family: var(--font-instrument), "Times New Roman", serif;
-  font-size: clamp(72px, 27cqw, 410px);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(86px, 32cqw, 480px);
+  font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.055em;
   text-align: center;

@@ -49,7 +49,7 @@ export function PaymentTerms() {
   return (
     <section id="payment" aria-labelledby="payment-heading">
       <div className="mx-auto w-full max-w-[1164px] px-5 py-20 sm:px-8 sm:py-24">
-        <h2 id="payment-heading" className="max-w-[720px] font-serif text-4xl tracking-tight sm:text-5xl">
+        <h2 id="payment-heading" className="max-w-[720px] font-heading text-4xl tracking-tight sm:text-5xl">
           If it gets removed, you don&apos;t pay for it.
         </h2>
 
@@ -57,7 +57,7 @@ export function PaymentTerms() {
           <article className="payment-row" aria-labelledby="payment-pay-heading">
             <div className="payment-row-copy">
               <p className="payment-row-label">Pay</p>
-              <h3 id="payment-pay-heading" className="font-serif">You pay before we start.</h3>
+              <h3 id="payment-pay-heading" className="font-heading">You pay before we start.</h3>
               <p className="payment-row-body">$50 for two placements, $100 for five. Nothing is charged mid-way.</p>
             </div>
             <figure className="payment-checkout" aria-label="Illustrative checkout for two placements">
@@ -73,7 +73,7 @@ export function PaymentTerms() {
           <article className="payment-row payment-row-reversed" aria-labelledby="payment-post-heading">
             <div className="payment-row-copy">
               <p className="payment-row-label">Post</p>
-              <h3 id="payment-post-heading" className="font-serif">A creator answers in the thread.</h3>
+              <h3 id="payment-post-heading" className="font-heading">A creator answers in the thread.</h3>
               <p className="payment-row-body">In their own words, with the partnership disclosed at the end.</p>
             </div>
             <div className="payment-comment-preview" aria-label="Preview of a disclosed creator comment">
@@ -87,7 +87,7 @@ export function PaymentTerms() {
           <article className="payment-row payment-check-row" aria-labelledby="payment-check-heading">
             <div className="payment-row-copy">
               <p className="payment-row-label">Check</p>
-              <h3 id="payment-check-heading" className="font-serif">The creator is paid 48 hours later.</h3>
+              <h3 id="payment-check-heading" className="font-heading">The creator is paid 48 hours later.</h3>
               <p className="payment-row-body">If the comment is gone by then, that placement comes back to you in full.</p>
             </div>
             <div className="payment-check-preview">

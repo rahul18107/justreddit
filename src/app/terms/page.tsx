@@ -13,13 +13,13 @@ export default function TermsPage() {
         PaidReply is a marketplace that matches brands with vetted Reddit creators. Brands fund a brief. Creators
         publish placements from their own accounts and disclose the paid partnership.
       </p>
-      <h2 className="pt-4 font-serif text-2xl text-foreground">What PaidReply is</h2>
+      <h2 className="pt-4 font-heading text-2xl text-foreground">What PaidReply is</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>A matching and payout layer between brands and Reddit creators</li>
         <li>A way to fund disclosed comments in existing threads</li>
         <li>A starter pack product priced at a fixed rate per placement</li>
       </ul>
-      <h2 className="pt-4 font-serif text-2xl text-foreground">What PaidReply is not</h2>
+      <h2 className="pt-4 font-heading text-2xl text-foreground">What PaidReply is not</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>Not a Reddit account takeover or login-sharing service</li>
         <li>Not a guarantee that a comment will stay up, rank, or convert</li>

@@ -26,7 +26,7 @@ export function LegalPage({
         </div>
       </header>
       <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-16 sm:px-8 sm:py-20">
-        <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="font-heading text-4xl tracking-tight sm:text-5xl">{title}</h1>
         <div className="legal-body mt-10 space-y-5 text-sm leading-relaxed text-muted sm:text-base">
           {children}
         </div>

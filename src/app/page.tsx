@@ -72,7 +72,7 @@ export default function Home() {
           <div className="dot-grid pointer-events-none absolute inset-0 opacity-40" />
 
           <div className="relative mx-auto max-w-6xl px-5 pb-8 pt-16 not-italic sm:px-8 sm:pb-12 sm:pt-24">
-            <h1 className="fade-up fade-up-delay-1 mx-auto max-w-[62ch] text-center font-[family-name:var(--font-instrument)] text-[clamp(1.75rem,4.5vw,4.25rem)] font-normal not-italic leading-[1.08] tracking-tight text-foreground sm:whitespace-nowrap">
+            <h1 className="fade-up fade-up-delay-1 mx-auto max-w-[62ch] text-center hero-headline text-[clamp(1.75rem,4.5vw,4.25rem)] font-bold not-italic leading-[1.08] tracking-tight text-foreground sm:whitespace-nowrap">
               Be the answer in your buyer&apos;s thread.
             </h1>
             <p className="fade-up fade-up-delay-2 mx-auto mt-6 max-w-[62ch] text-center text-base leading-relaxed text-muted sm:text-lg">
@@ -86,13 +86,13 @@ export default function Home() {
           </div>
 
           <div className="fade-up fade-up-delay-4 relative mx-auto max-w-6xl px-5 pb-20 sm:px-8 sm:pb-28">
-            <FirstPlacements />
+            <HowItWorksVideo />
           </div>
         </section>
 
         <section id="how" aria-label="How it works" className="scroll-mt-16">
           <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
-            <HowItWorksVideo />
+            <FirstPlacements />
           </div>
         </section>
 
@@ -102,7 +102,7 @@ export default function Home() {
 
         <section id="waitlist" aria-labelledby="waitlist-heading">
           <div className="waitlist-content">
-            <h2 id="waitlist-heading" className="font-serif text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
+            <h2 id="waitlist-heading" className="font-heading text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               Brands and creators start on December 15, 2026.
             </p>
@@ -112,7 +112,7 @@ export default function Home() {
 
         <section id="faq">
           <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
-            <h2 className="text-center font-serif text-4xl tracking-tight sm:text-5xl">Questions</h2>
+            <h2 className="text-center font-heading text-4xl tracking-tight sm:text-5xl">Questions</h2>
             <div className="mt-12 divide-y divide-border border-y border-border">
               {faqs.map((item) => (
                 <details key={item.q} className="group py-5">

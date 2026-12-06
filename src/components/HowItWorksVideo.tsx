@@ -56,26 +56,22 @@ export function HowItWorksVideo() {
       <video
         ref={videoRef}
         className="block aspect-video w-full rounded-xl border border-border bg-[#090909] shadow-[0_24px_90px_-30px_rgba(255,255,255,0.06)] sm:rounded-2xl"
-        width={1280}
-        height={720}
+        width={1920}
+        height={1080}
         poster="/videos/how-it-works-poster.jpg"
         preload="metadata"
         muted
         loop
         playsInline
         controls
-        aria-label="How PaidReply works — 20-second motion graphic"
+        aria-label="PaidReply launch video"
         aria-describedby="how-video-description"
       >
         <source src="/videos/how-it-works.mp4" type="video/mp4" />
         <a href="/videos/how-it-works.mp4">Watch how PaidReply works</a>
       </video>
       <p id="how-video-description" className="sr-only">
-        Sample walkthrough: a brand chooses two placements for $50.
-        Each placement is one creator comment in an existing thread, with a paid partnership disclosure.
-        The brand card is charged when the placement goes live — nothing upfront — and refunded if removed inside 48 hours.
-        Creators keep 95 percent of each placement and are paid only after 48 hours live.
-        The brand account never posts. This video has no audio.
+        PaidReply launch video. Use the player controls to pause, seek, or enable audio.
       </p>
     </>
   );

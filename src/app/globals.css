@@ -20,12 +20,23 @@
   --color-surface-raised: var(--surface-raised);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
-  --font-sans: var(--font-outfit);
-  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-albert-sans), system-ui, sans-serif;
+  --font-display: var(--font-alumni-sans), var(--font-albert-sans), sans-serif;
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+.font-heading {
+  font-family: var(--font-sans);
+  font-weight: 900;
+}
+
+h3.font-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 700;
 }
 
 * {
@@ -379,7 +390,7 @@ details summary::-webkit-details-marker {
 }
 
 .pricing-pack-price {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 38px;
   line-height: 1;
 }
@@ -671,7 +682,7 @@ details summary::-webkit-details-marker {
 
 /* Refreshed landing sections are scoped to preserve the founder letter exactly. */
 main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; --surface-raised: #161616; }
-.mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 .eyebrow { display:block; color:#888; font-size:10px; letter-spacing:.14em; margin-bottom:22px; }
 .hero-inline-form { display:flex; align-items:center; gap:8px; padding:7px; border:1px solid #242424; border-radius:14px; background:#0b0b0b; max-width:660px; margin:36px auto 0; }
 .role-switch { display:flex; padding:3px; border-radius:8px; background:#161616; flex-shrink:0; }
@@ -690,7 +701,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
   border-radius: 12px;
   background: #141414;
   box-shadow: 0 24px 70px #0008, 0 0 0 1px #000, inset 0 1px #ffffff12;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   color: #ededed;
 }
 .reddit-window-bar {
@@ -789,12 +800,12 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 .bento-intro { color:#999; font-size:14px; line-height:1.8; max-width:340px; margin-top:20px; }
 .tier-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px; }
 .tier-card { display:flex; flex-direction:column; gap:12px; padding:20px; border:1px solid #242424; border-radius:12px; background:#000; font-size:13px; }
-.tier-card strong, .earnings-display, .earnings-caption strong, .creator-metrics span { font-family:var(--font-outfit, Arial), sans-serif; font-style:normal; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.02em; }
-.tier-card strong { font-size:30px; font-weight:500; }
+.tier-card strong, .earnings-display, .earnings-caption strong, .creator-metrics span { font-family:var(--font-display); font-style:normal; font-variant-numeric:lining-nums tabular-nums; letter-spacing:-.02em; }
+.tier-card strong { font-size:30px; font-weight:700; }
 .tier-detail { color:#777; font-size:10px; }
 .bento-card .pricing-cta { margin-top:0; justify-content:space-between; font-size:13px; }
 .placement-explainer { margin:14px 0 24px; color:#999; font-size:13px; line-height:1.6; }
-.earnings-display { font-size:100px; font-weight:500; line-height:1; margin-top:26px; }
+.earnings-display { font-size:100px; font-weight:700; line-height:1; margin-top:26px; }
 .earnings-display > span { margin-left:4px; font-size:56px; letter-spacing:normal; }
 .earnings-caption { margin-top:10px; font-size:13px; color:#999; }
 .earnings-caption strong { color:var(--foreground); font-size:30px; font-weight:500; }
@@ -811,8 +822,8 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 .payment-rows { display:grid; gap:80px; margin-top:64px; }
 .payment-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:64px; }
 .payment-row-copy { min-width:0; max-width:440px; }
-.payment-row-label { margin-bottom:16px; color:#999; font-family:var(--font-outfit, Arial),sans-serif; font-size:12px; line-height:1.5; letter-spacing:normal; text-transform:none; }
-.payment-row h3 { font-size:36px; font-weight:400; line-height:1.18; letter-spacing:-.025em; text-wrap:pretty; }
+.payment-row-label { margin-bottom:16px; color:#999; font-family:var(--font-sans); font-size:12px; line-height:1.5; letter-spacing:normal; text-transform:none; }
+.payment-row h3 { font-size:36px; font-weight:800; line-height:1.18; letter-spacing:-.025em; text-wrap:pretty; }
 .payment-row-body { margin-top:20px; color:#a3a3a3; font-size:15px; line-height:1.8; }
 .payment-row-reversed .payment-row-copy { grid-column:2; grid-row:1; }
 .payment-row-reversed .payment-comment-preview { grid-column:1; grid-row:1; }
@@ -824,7 +835,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 .payment-checkout-total { display:flex; justify-content:space-between; align-items:center; gap:20px; padding-top:22px; border-top:1px solid #303030; font-size:14px; }
 .payment-checkout-total strong { font-size:20px; font-weight:500; }
 .payment-checkout-pay { display:flex; align-items:center; justify-content:center; min-height:46px; margin-top:24px; padding:12px 18px; border-radius:9px; background:#eee; color:#000; font-size:14px; font-weight:600; }
-.payment-comment-preview { position:relative; height:320px; overflow:hidden; padding:24px 20px; border:1px solid #303030; border-radius:16px; background:#141414; font-family:Arial,Helvetica,sans-serif; mask-image:linear-gradient(to bottom,#000 87%,transparent); }
+.payment-comment-preview { position:relative; height:320px; overflow:hidden; padding:24px 20px; border:1px solid #303030; border-radius:16px; background:#141414; font-family:var(--font-sans); mask-image:linear-gradient(to bottom,#000 87%,transparent); }
 .payment-comment-preview .reddit-placed-comment-body { margin-left:42px; font-size:13px; }
 .payment-comment-preview .reddit-placed-comment-meta { font-size:11px; }
 .payment-disclosure { color:#ff9898; }
@@ -854,7 +865,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 .subreddit-tags legend { display:flex; justify-content:space-between; width:100%; }
 .subreddit-tags legend span { color:#777; margin-left:12px; font-size:11px; }
 .tag-input-shell { display:flex; align-items:center; flex-wrap:wrap; gap:7px; border:1px solid #242424; padding:9px; border-radius:9px; background:#000; margin-top:7px; }
-.tag-input-shell .subreddit-tag { display:inline-flex; align-items:center; gap:9px; padding:6px 8px; background:#161616; border:1px solid #242424; border-radius:5px; color:#ddd; font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+.tag-input-shell .subreddit-tag { display:inline-flex; align-items:center; gap:9px; padding:6px 8px; background:#161616; border:1px solid #242424; border-radius:5px; color:#ddd; font-family:var(--font-sans); font-size:12px; }
 .subreddit-tag button { color:#888; cursor:pointer; }
 .tag-input-shell input { flex:1; min-width:140px; border:0; width:auto; min-height:30px; margin:0; padding:4px; border-radius:4px; font-size:14px; }
 .subreddit-tags > p { margin-top:7px; font-size:10px; color:#777; }

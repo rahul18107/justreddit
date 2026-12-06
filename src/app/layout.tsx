@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const albert = localFont({
+  src: [
+    { path: "./fonts/AlbertSans-Variable.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/AlbertSans-Italic-Variable.woff2", weight: "100 900", style: "italic" },
+  ],
+  variable: "--font-albert-sans",
+  display: "swap",
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+const alumni = localFont({
+  src: "./fonts/AlumniSans-Variable.woff2",
+  variable: "--font-alumni-sans",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
 });
 
 const description =
@@ -40,7 +44,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${instrument.variable} h-full antialiased`}>
+    <html lang="en" className={`${albert.variable} ${alumni.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
     </html>
   );
