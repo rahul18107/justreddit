@@ -15,16 +15,17 @@ export default function PrivacyPage() {
       <h2 className="pt-4 font-heading text-2xl text-foreground">What we collect</h2>
       <ul className="list-disc space-y-2 pl-5">
         <li>
-          <strong className="text-foreground">Brands:</strong> brand or product name, work email, promotion URL, target
-          subreddit, budget range
+          <strong className="text-foreground">Waitlist:</strong> your email address, whether you are joining as a brand
+          or creator, how you signed up, and the time you joined
         </li>
         <li>
-          <strong className="text-foreground">Creators:</strong> Reddit username, up to three subreddits you post in,
-          email, and how many paid placements you have done before
+          <strong className="text-foreground">Google sign-in, when enabled:</strong> Google shares your basic account
+          profile and email with Supabase Auth. We use the verified email and your selected type to save your waitlist entry.
+          We do not request access to Gmail or Google Drive.
         </li>
         <li>
-          <strong className="text-foreground">Technical:</strong> basic device/browser storage for waitlist drafts on
-          this device until a shared backend is connected
+          <strong className="text-foreground">Technical:</strong> temporary authentication cookies used to complete
+          Google sign-in. The sign-in session is cleared after the waitlist signup.
         </li>
       </ul>
       <h2 className="pt-4 font-heading text-2xl text-foreground">Why we collect it</h2>
@@ -42,9 +43,11 @@ export default function PrivacyPage() {
       </p>
       <h2 className="pt-4 font-heading text-2xl text-foreground">Current storage and deletion</h2>
       <p>
-        The current form saves submitted details only in this browser, under paidreply_waitlist.
-        It does not send them to a shared waitlist, database, or email service. Clear this site&apos;s browser data
-        to delete those entries. The hero email field only carries your email into the full form.
+        Waitlist entries are stored in Supabase so we can contact you about early access. To request deletion,
+        contact the founder through the profile linked on the homepage and include the email you used to sign up.
+        If you use Google sign-in, deletion can also include the associated Supabase Auth account.
+        Earlier versions of the form saved entries only in this browser under paidreply_waitlist or justreddit_waitlist.
+        Those older entries are not automatically uploaded; clear this site&apos;s browser data to remove them locally.
       </p>
     </LegalPage>
   );

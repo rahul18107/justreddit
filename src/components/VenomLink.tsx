@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { selectWaitlist } from "@/lib/waitlist";
+import "./VenomLink.css";
 
-export function VenomButton() {
+export function VenomLink() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -34,16 +36,16 @@ export function VenomButton() {
         if (cancelled || motion.matches || !pointer.matches) return;
         const style = window.getComputedStyle(button!);
         engine = createVenom(stage, canvas, button, {
-          text: "Join the waitlist",
+          text: "Get placements",
           fontCss: `${style.fontWeight} {px} ${style.fontFamily}`,
           labelSize: 14,
-          sidePadding: 24,
+          sidePadding: 16,
           quality: "balanced",
           physics: { sheen: 0 },
         }, { onFail: stop, onLost: stop });
         setReady(Boolean(engine));
       } catch {
-        // Keep the native submit button when WebGL is unavailable.
+        // Keep the native link when WebGL is unavailable.
         stop();
       } finally {
         loading = false;
@@ -72,11 +74,11 @@ export function VenomButton() {
   }, []);
 
   return (
-    <div className="waitlist-venom" data-ready={ready}>
-      <div ref={stageRef} className="waitlist-venom-stage">
+    <div className="nav-venom" data-ready={ready}>
+      <div ref={stageRef} className="nav-venom-stage" aria-hidden="true">
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
-      <button ref={buttonRef} type="submit">Join the waitlist</button>
+      <a ref={buttonRef} href="#waitlist" className="nav-venom-link" onClick={(event) => { event.preventDefault(); selectWaitlist({}); }}>Get placements</a>
     </div>
   );
 }

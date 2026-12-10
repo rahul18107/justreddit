@@ -10,13 +10,29 @@ export function LiquidMorphLink({ variant, className = "" }: {
   variant: "nav" | "hero";
   className?: string;
 }) {
-  const filterId = `liquid-morph-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
-
   return (
     <WaitlistLink
       role={variant === "hero" ? "brand" : undefined}
       className={`liquid-morph-button liquid-morph-button--${variant} ${className}`}
     >
+      <LiquidMorphContent label="Get placements" />
+    </WaitlistLink>
+  );
+}
+
+export function LiquidMorphSubmit({ disabled = false }: { disabled?: boolean }) {
+  return (
+    <button type="submit" disabled={disabled} className="liquid-morph-button liquid-morph-button--submit">
+      <LiquidMorphContent label="Join the waitlist" />
+    </button>
+  );
+}
+
+function LiquidMorphContent({ label }: { label: string }) {
+  const filterId = `liquid-morph-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+
+  return (
+    <>
       <svg className="liquid-morph-filter" width="0" height="0" aria-hidden="true" focusable="false">
         <defs>
           <filter id={filterId} x="-50%" y="-100%" width="200%" height="300%" colorInterpolationFilters="sRGB">
@@ -31,7 +47,7 @@ export function LiquidMorphLink({ variant, className = "" }: {
         <span className="liquid-morph-blob" />
         <span className="liquid-morph-blob" />
       </span>
-      <span className="liquid-morph-label">Get placements</span>
-    </WaitlistLink>
+      <span className="liquid-morph-label">{label}</span>
+    </>
   );
 }

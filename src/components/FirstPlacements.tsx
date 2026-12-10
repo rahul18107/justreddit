@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { RedditAvatar } from "./RedditAvatar";
+import "./FirstPlacements.css";
 
 function RedditIcon({ name }: { name: "up" | "down" | "comment" | "share" | "repost" | "search" | "award" }) {
   const paths = {
@@ -66,7 +67,7 @@ export function FirstPlacements() {
           <span className="reddit-window-menu" aria-hidden="true">+</span>
         </div>
 
-        <div className="reddit-thread" tabIndex={0} role="region" aria-label="Example Reddit thread">
+        <div className="reddit-thread" role="region" aria-label="Example Reddit thread">
           <article aria-labelledby="example-post-title">
             <div className="reddit-post-header">
               <span className="reddit-back" aria-hidden="true">

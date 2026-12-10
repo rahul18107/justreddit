@@ -1,0 +1,7 @@
+.reddit-window {
+  max-height: none;
+}
+
+.reddit-window .reddit-thread {
+  overflow: visible;
+}

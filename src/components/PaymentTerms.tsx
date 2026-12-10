@@ -1,14 +1,12 @@
 import { PlacementComment, RedditActions } from "@/components/FirstPlacements";
 import { RedditAvatar } from "./RedditAvatar";
+import { StarterReceipt } from "./StarterReceipt";
 import "./PaymentCheck.css";
 
-const reviewTitle = "Used [BRAND] for [X months] for [use case]. Honest thoughts, including what I didn't like (affiliate disclosure inside)";
+const reviewTitle = "How I stopped rewriting my sales call notes";
 const reviewParagraphs = [
-  "I keep seeing people ask here whether [BRAND] is worth it, so I figured I'd write down my experience after using it for about [X months] for [specific use case].",
-  "Short version: it's good if you [type of person], but probably not worth it if you [type of person].",
-  "What I liked most was [specific thing #1, with a real detail or number]. [Specific thing #2] also made a real difference for me, and [specific thing #3] was a nice surprise because I didn't expect it going in.",
-  "It's not perfect though. [Real downside #1] bothered me the most, and [real downside #2] took some getting used to. I also found [something that annoyed you], which might not matter to you but is worth knowing about.",
-  "If you [situation], I'd honestly look at [ALTERNATIVE] instead. It's [cheaper / simpler / better at X] and I don't get anything from recommending it.",
+  "I kept losing the details after calls. Now I record them in XOOZ and search the account name when I need to check what we agreed.",
+  "Disclosure: I'm working with XOOZ, and I use it daily.",
 ];
 
 function CheckRedditPost({ removed }: { removed: boolean }) {
@@ -16,7 +14,7 @@ function CheckRedditPost({ removed }: { removed: boolean }) {
 
   return (
     <article className={`payment-check-card${removed ? " payment-check-removed" : ""}`} aria-label={removed ? "Removed Reddit post" : "Live Reddit post"}>
-      <div className="payment-check-post" tabIndex={0} role="region" aria-labelledby={titleId}>
+      <div className="payment-check-post" role="region" aria-labelledby={titleId}>
         <header className="payment-check-post-header">
           <RedditAvatar kind="community" className="payment-check-community-avatar" />
           <div className="payment-check-post-meta">
@@ -60,14 +58,7 @@ export function PaymentTerms() {
               <h3 id="payment-pay-heading" className="font-heading">You pay before we start.</h3>
               <p className="payment-row-body">$50 for two placements, $100 for five. Nothing is charged mid-way.</p>
             </div>
-            <figure className="payment-checkout" aria-label="Illustrative checkout for two placements">
-              <div className="payment-checkout-item">
-                <div><p>Starter</p><p>2 placements</p></div>
-                <strong>$50</strong>
-              </div>
-              <div className="payment-checkout-total"><span>Total</span><strong>$50</strong></div>
-              <div className="payment-checkout-pay" aria-hidden="true">Pay $50</div>
-            </figure>
+            <StarterReceipt />
           </article>
 
           <article className="payment-row payment-row-reversed" aria-labelledby="payment-post-heading">
@@ -95,7 +86,6 @@ export function PaymentTerms() {
                 <CheckRedditPost removed={false} />
                 <CheckRedditPost removed />
               </div>
-              <p className="payment-check-note">Full refund inside 48 hours. No exceptions.</p>
             </div>
           </article>
         </div>

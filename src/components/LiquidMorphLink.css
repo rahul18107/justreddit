@@ -33,6 +33,17 @@
   font-size: 12px;
 }
 
+.liquid-morph-button--submit {
+  --liquid-blob-scale: 12;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
 .liquid-morph-button .liquid-morph-filter {
   position: absolute;
   width: 0;
@@ -79,11 +90,11 @@
   transition-delay: 100ms;
 }
 
-.liquid-morph-button:is(:hover, :focus-visible) .liquid-morph-blob {
+.liquid-morph-button:not(:disabled):is(:hover, :focus-visible) .liquid-morph-blob {
   transform: translateX(-50%) translateY(-200%) scale(var(--liquid-blob-scale));
 }
 
-.liquid-morph-button:is(:hover, :focus-visible) .liquid-morph-label {
+.liquid-morph-button:not(:disabled):is(:hover, :focus-visible) .liquid-morph-label {
   color: var(--foreground);
 }
 

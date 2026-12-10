@@ -5,11 +5,16 @@ import { HowItWorksVideo } from "@/components/HowItWorksVideo";
 import { FounderNote } from "@/components/FounderNote";
 import { Pricing } from "@/components/Pricing";
 import { HeroWaitlist } from "@/components/HeroWaitlist";
-import { LiquidMorphLink } from "@/components/LiquidMorphLink";
+import { VenomLink } from "@/components/VenomLink";
 import { PaymentTerms } from "@/components/PaymentTerms";
 import { SiteFooter } from "@/components/SiteFooter";
+import { googleWaitlistEnabled } from "@/lib/waitlist-server";
 
 const faqs = [
+  {
+    q: "What is a placement?",
+    a: "A placement is a Reddit post or comment created as part of a paid partnership. Creators receive 95% of the placement price for a post and 80% for a comment.",
+  },
   {
     q: "Is this against Reddit's rules?",
     a: "Creators use their own accounts, disclose the partnership on the first line, and follow each subreddit's rules. Your brand account never posts and never comments.",
@@ -32,7 +37,7 @@ const faqs = [
   },
   {
     q: "How do creators get paid?",
-    a: "They keep 95% and are paid 48 hours after a placement stays live. The first 50 approved creators keep that rate for life.",
+    a: "Creators receive 95% of the placement price for posts and 80% for comments. Payment is released once the placement has stayed live for 48 hours.",
   },
   {
     q: "Can brands post from the creator's account?",
@@ -63,7 +68,7 @@ export default function Home() {
               FAQ
             </a>
           </nav>
-          <LiquidMorphLink variant="nav" />
+          <VenomLink />
         </div>
       </header>
 
@@ -106,7 +111,7 @@ export default function Home() {
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
               Brands and creators start on December 15, 2026.
             </p>
-            <WaitlistForm />
+            <WaitlistForm googleEnabled={googleWaitlistEnabled()} />
           </div>
         </section>
 

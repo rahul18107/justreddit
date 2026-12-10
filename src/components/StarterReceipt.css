@@ -1,0 +1,125 @@
+.starter-printer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  padding-top: 22px;
+  font-family: var(--font-sans);
+}
+
+.starter-printer-slot {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 44px;
+  border: 1px solid #555;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #464646, #1c1c1c 48%, #2b2b2b);
+  box-shadow: inset 0 1px 1px #ffffff42, inset 0 -2px 3px #0009, 0 6px 16px #0008;
+}
+
+.starter-printer-slot::before {
+  content: "";
+  position: absolute;
+  inset: 12px 13px;
+  border: 1px solid #777;
+  border-radius: 8px;
+  background: #050505;
+  box-shadow: 0 1px 1px #ffffff38, inset 0 3px 5px #000;
+}
+
+.starter-printer-output {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  margin-inline: 26px;
+  padding: 0 8px 20px;
+  /* Clip at the mouth of the slit so the paper actually feeds out of it. */
+  clip-path: inset(0 -24px -24px);
+}
+
+.starter-printer-output::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 8px auto;
+  height: 20px;
+  background: linear-gradient(#0008, #0000);
+  pointer-events: none;
+}
+
+.starter-receipt {
+  position: relative;
+  padding: 33px 26px 27px;
+  color: #242424;
+  background: linear-gradient(100deg, #e0dfdb, #f6f5f1 12%, #faf9f6 49%, #eeede9 91%, #dcdcd8);
+  box-shadow: 0 8px 16px #0005;
+  /* Scalloped paper edge; the mask moves with the whole receipt. */
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 8px) no-repeat,
+    radial-gradient(circle at 8px 100%, #0000 7px, #000 7.5px) bottom / 16px 16px repeat-x;
+}
+
+.starter-receipt-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed #aaa9a3;
+  color: #72716a;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.starter-receipt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 24px;
+}
+
+.starter-receipt-item p:first-child { font-size: 24px; font-weight: 650; letter-spacing: -.035em; }
+.starter-receipt-item p:last-child { margin-top: 5px; color: #72716a; font-size: 13px; }
+.starter-receipt-item > strong { font-size: 32px; font-weight: 500; letter-spacing: -.04em; }
+
+.starter-receipt-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 19px;
+  border-top: 1px dashed #aaa9a3;
+  font-size: 14px;
+}
+
+.starter-receipt-total strong { font-size: 22px; font-weight: 600; }
+.starter-receipt-pay { display: grid; place-items: center; min-height: 46px; margin-top: 22px; border-radius: 7px; background: #202020; color: #f7f6f2; font-size: 14px; font-weight: 600; }
+.starter-receipt-footer { margin-top: 24px; padding-top: 19px; border-top: 1px dashed #aaa9a3; text-align: center; }
+.starter-receipt-barcode { width: 148px; max-width: 100%; height: 27px; margin-inline: auto; background: repeating-linear-gradient(90deg, #30302c 0 1px, transparent 1px 3px, #30302c 3px 5px, transparent 5px 6px, #30302c 6px 7px, transparent 7px 10px, #30302c 10px 14px, transparent 14px 16px, #30302c 16px 18px, transparent 18px 21px, #30302c 21px 22px, transparent 22px 25px); }
+.starter-receipt-footer p { margin-top: 10px; color: #72716a; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 9px; line-height: 1.5; }
+
+.starter-printer[data-state="waiting"] .starter-receipt { transform: translateY(calc(-100% - 2px)); }
+.starter-printer[data-state="printing"] .starter-receipt { animation: starter-receipt-feed 2.2s linear both; }
+
+@keyframes starter-receipt-feed {
+  0%, 8% { transform: translateY(calc(-100% - 2px)); }
+  34% { transform: translateY(-65%); }
+  40% { transform: translateY(-65%); }
+  67% { transform: translateY(-28%); }
+  73% { transform: translateY(-28%); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 420px) {
+  .starter-printer-output { margin-inline: 17px; }
+  .starter-receipt { padding-inline: 20px; }
+  .starter-receipt-header { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .starter-printer[data-state] .starter-receipt { animation: none; transform: none; }
+}

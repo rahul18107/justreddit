@@ -36,21 +36,19 @@ export function FounderNote() {
               <a href="https://xooz.app" target="_blank" rel="noopener noreferrer" className="underline decoration-border-strong underline-offset-4 hover:decoration-foreground">
                 Xooz
               </a>{" "}
-              and other products. Building got easier. Getting noticed didn&apos;t.
+              and other products, and I found that getting them in front of the right people was harder than building them.
             </p>
 
             <p className="mt-6">
-              Last month I left three comments on Reddit. They pulled 10k views and more than 100 replies.
+              My first post promoting a brand on Reddit got me banned. I handled it irresponsibly, and that was my mistake. The experience taught me that promoting a product on Reddit means respecting the community and contributing something useful to the conversation.
             </p>
 
             <p className="mt-6">
-              My first post promoting a brand got me banned. I handled it irresponsibly, and that was my mistake. But the experience also showed me how powerful Reddit can be when you contribute responsibly.
+              That&apos;s why I built PaidReply. It connects brands with creators who answer relevant questions in existing Reddit threads, in their own words and with every paid partnership disclosed.
             </p>
 
-            <p className="mt-6">Code is becoming free. Distribution still isn&apos;t.</p>
-
             <p className="mt-6">
-              So here&apos;s a smaller starting point than the agencies offer. Real creators, live threads, every partnership disclosed, $50 to find out.
+              You can start with two placements for $50 to see whether these conversations are a useful way to introduce your product.
             </p>
 
             <a href={profileUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-[13px] leading-relaxed text-muted hover:text-foreground">
