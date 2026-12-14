@@ -58,7 +58,7 @@ export function HowItWorksVideo() {
         className="block aspect-video w-full rounded-xl border border-border bg-[#090909] shadow-[0_24px_90px_-30px_rgba(255,255,255,0.06)] sm:rounded-2xl"
         width={1920}
         height={1080}
-        poster="/videos/how-it-works-poster.jpg"
+        poster="/videos/paidreply-storyboard-poster.jpg"
         preload="metadata"
         muted
         loop
@@ -67,8 +67,8 @@ export function HowItWorksVideo() {
         aria-label="PaidReply launch video"
         aria-describedby="how-video-description"
       >
-        <source src="/videos/how-it-works.mp4" type="video/mp4" />
-        <a href="/videos/how-it-works.mp4">Watch how PaidReply works</a>
+        <source src="/videos/paidreply-storyboard.mp4" type="video/mp4" />
+        <a href="/videos/paidreply-storyboard.mp4">Watch how PaidReply works</a>
       </video>
       <p id="how-video-description" className="sr-only">
         PaidReply launch video. Use the player controls to pause, seek, or enable audio.

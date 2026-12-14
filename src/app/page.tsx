@@ -1,4 +1,5 @@
 import { FirstPlacements } from "@/components/FirstPlacements";
+import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { HowItWorksVideo } from "@/components/HowItWorksVideo";
@@ -101,6 +102,30 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="discover" aria-label="Preview PaidReply" className="scroll-mt-20">
+          <div className="mx-auto max-w-6xl px-5 pb-6 sm:px-8 sm:pb-10">
+            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
+              <Link
+                href="/brands"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#eaeaea] px-4 py-3 text-[13px] font-semibold text-[#161616] transition hover:bg-white sm:gap-2.5 sm:px-6 sm:text-sm"
+              >
+                <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-[#161616]/55 sm:text-[10px]">For brands</span>
+                <span aria-hidden="true" className="text-[#161616]/30">·</span>
+                <span className="whitespace-nowrap">Find threads</span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+              <Link
+                href="/creators"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-strong px-4 py-3 text-[13px] font-semibold transition hover:bg-[#141414] sm:gap-2.5 sm:px-6 sm:text-sm"
+              >
+                <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-muted-dim sm:text-[10px]">For creators</span>
+                <span aria-hidden="true" className="text-muted-dim/60">·</span>
+                <span className="whitespace-nowrap">Preview your profile</span>
+                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
         <Pricing />
         <PaymentTerms />
         <FounderNote />

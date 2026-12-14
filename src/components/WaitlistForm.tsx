@@ -16,6 +16,8 @@ export function WaitlistForm({ googleEnabled = false }: { googleEnabled?: boolea
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const url = new URL(window.location.href);
+      const requestedRole = url.searchParams.get("role");
+      if (requestedRole === "brand" || requestedRole === "creator") setRole(requestedRole);
       const result = url.searchParams.get("waitlist");
       if (result === "joined") setSaved(true);
       if (result === "google-error") setError("Google sign-in wasn't completed. Please try again or join with your email.");

@@ -7,11 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:waitlist": "node --test scripts/test-waitlist.mjs"
+    "test:waitlist": "node --test scripts/test-waitlist.mjs",
+    "test:discovery": "node --test scripts/test-discovery.mjs",
+    "check:ai": "node --env-file-if-exists=.env scripts/check-discovery-ai.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "htmlparser2": "^12.0.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
