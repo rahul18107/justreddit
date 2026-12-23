@@ -20,6 +20,8 @@ export function VenomLink() {
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     let cancelled = false;
     let loading = false;
+    let wanted = false;
+    let stopTimer: ReturnType<typeof setTimeout> | undefined;
     let engine: { destroy: () => void } | null = null;
 
     function stop() {
@@ -29,11 +31,11 @@ export function VenomLink() {
     }
 
     async function start() {
-      if (cancelled || loading || engine || motion.matches || !pointer.matches) return;
+      if (cancelled || !wanted || loading || engine || motion.matches || !pointer.matches) return;
       loading = true;
       try {
         const { createVenom } = await import("@/lib/venom-engine");
-        if (cancelled || motion.matches || !pointer.matches) return;
+        if (cancelled || !wanted || motion.matches || !pointer.matches) return;
         const style = window.getComputedStyle(button!);
         engine = createVenom(stage, canvas, button, {
           text: "Get placements",
@@ -52,21 +54,42 @@ export function VenomLink() {
       }
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) void start();
-    });
-    observer.observe(stage);
+    // The effect renders a viewport-wide WebGL canvas. Start it on interaction,
+    // rather than compiling shaders and running a render loop on every page load.
+    function activate() {
+      wanted = true;
+      clearTimeout(stopTimer);
+      void start();
+    }
+    function deactivate() {
+      wanted = false;
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(stop, 600);
+    }
+    function visibilityChanged() {
+      if (document.hidden) {
+        wanted = false;
+        clearTimeout(stopTimer);
+        stop();
+      }
+    }
+    button.addEventListener("pointerenter", activate);
+    button.addEventListener("pointerleave", deactivate);
+    document.addEventListener("visibilitychange", visibilityChanged);
 
     function preferencesChanged() {
       if (motion.matches || !pointer.matches) stop();
-      else void start();
+      else if (button?.matches(":hover")) activate();
     }
     motion.addEventListener("change", preferencesChanged);
     pointer.addEventListener("change", preferencesChanged);
 
     return () => {
       cancelled = true;
-      observer.disconnect();
+      clearTimeout(stopTimer);
+      button.removeEventListener("pointerenter", activate);
+      button.removeEventListener("pointerleave", deactivate);
+      document.removeEventListener("visibilitychange", visibilityChanged);
       motion.removeEventListener("change", preferencesChanged);
       pointer.removeEventListener("change", preferencesChanged);
       engine?.destroy();

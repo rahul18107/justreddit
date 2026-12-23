@@ -3,7 +3,7 @@ import Image from "next/image";
 export function BrandLogo({ size = 28 }: { size?: number }) {
   return (
     <Image
-      src="/images/paidreply-logo-original.png"
+      src="/images/paidreply-logo-small.webp"
       alt=""
       width={size}
       height={size}
