@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Terms — PaidReply",
-  description: "What PaidReply is and is not.",
-};
+export const metadata = pageMetadata("/terms");
 
 export default function TermsPage() {
   return (

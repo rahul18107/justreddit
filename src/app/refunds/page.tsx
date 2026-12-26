@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "@/components/LegalPage";
 
-export const metadata: Metadata = {
-  title: "Refunds — PaidReply",
-  description: "Full refund if a placement is removed inside 48 hours.",
-};
+export const metadata = pageMetadata("/refunds");
 
 export default function RefundsPage() {
   return (

@@ -6,10 +6,11 @@ import { HowItWorksVideo } from "@/components/HowItWorksVideo";
 import { FounderNote } from "@/components/FounderNote";
 import { Pricing } from "@/components/Pricing";
 import { HeroWaitlist } from "@/components/HeroWaitlist";
-import { VenomLink } from "@/components/VenomLink";
+import { WaitlistLink } from "@/components/WaitlistLink";
 import { PaymentTerms } from "@/components/PaymentTerms";
 import { SiteFooter } from "@/components/SiteFooter";
 import { googleWaitlistEnabled } from "@/lib/waitlist-server";
+import { homeStructuredData } from "@/lib/seo";
 
 const faqs = [
   {
@@ -49,7 +50,8 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-50 bg-black/80 backdrop-blur-md">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData()).replace(/</g, "\\u003c") }} />
+      <header className="sticky top-0 z-50 bg-black/95">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a href="#top" className="flex items-center gap-2.5">
             <BrandLogo />
@@ -69,7 +71,9 @@ export default function Home() {
               FAQ
             </a>
           </nav>
-          <VenomLink />
+          <WaitlistLink role="brand" className="inline-flex min-h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-foreground px-4 py-2 text-sm font-semibold leading-5 text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
+            Get placements
+          </WaitlistLink>
         </div>
       </header>
 
@@ -130,7 +134,7 @@ export default function Home() {
         <PaymentTerms />
         <FounderNote />
 
-        <section id="waitlist" aria-labelledby="waitlist-heading">
+        <section id="waitlist" aria-labelledby="waitlist-heading" className="scroll-mt-20">
           <div className="waitlist-content">
             <h2 id="waitlist-heading" className="font-heading text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">

@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { CreatorCriteria } from "./CreatorCriteria";
 import type { CreatorProfile, DiscoveryJobView, SearchResults, WebsitePreview } from "@/lib/discovery";
 import { CONVERSATION_CATEGORY_LABELS, QUERY_CATEGORY_LABELS, type DiscoveryQuery } from "@/lib/discovery";
 import "./RedditDiscovery.css";
@@ -236,11 +237,12 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
             <div className="discovery-card-top"><span>02</span><span className="discovery-free">Free preview</span></div>
             <h3 id="creator-discovery-title">Start with your username.</h3>
             <p className="discovery-intro">Your karma, posts, and account age.</p>
-            <form className="discovery-form" onSubmit={inspectCreator}>
+            <CreatorCriteria showProfileLink={false} className="mt-5" />
+            <form id="creator-profile-check" className="discovery-form scroll-mt-24" onSubmit={inspectCreator}>
               <label htmlFor="discovery-username">Reddit username</label>
               <div className="discovery-input-row">
                 <input id="discovery-username" name="username" type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="u/yourname" value={username} maxLength={200} required disabled={creatorBusy} aria-describedby={creatorError ? "creator-discovery-error" : "creator-discovery-note"} onChange={event => { setUsername(event.target.value); setProfile(null); setCreatorError(""); }} />
-                <button type="submit" disabled={creatorBusy || !username.trim()} aria-label="Preview Reddit profile">{creatorBusy ? "Looking…" : "Preview profile"}<Arrow /></button>
+                <button type="submit" disabled={creatorBusy || !username.trim()} aria-label="Check your Reddit profile">{creatorBusy ? "Looking…" : "Check profile"}<Arrow /></button>
               </div>
               <p id="creator-discovery-note" className="discovery-note">Public info only.</p>
             </form>

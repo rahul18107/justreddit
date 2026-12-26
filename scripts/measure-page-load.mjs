@@ -74,9 +74,25 @@ try {
     const playback = await send('Runtime.evaluate', { returnByValue: true, awaitPromise: true, userGesture: true, expression: `(async () => {
       const video=document.querySelector('video');
       if (!video) return {available:false};
-      video.scrollIntoView({block:'center'});
+      const waitFor=async (condition,label)=>{
+        const deadline=performance.now()+10000;
+        while(!condition()) {
+          if(performance.now()>deadline) throw new Error(label);
+          await new Promise(done=>setTimeout(done,100));
+        }
+      };
+      video.scrollIntoView({block:'center',behavior:'instant'});
+      await waitFor(()=>!video.paused && video.readyState>=2,'Video did not autoplay when visible');
+      await new Promise(done=>setTimeout(done,300));
+      window.scrollTo({top:scrollY+video.getBoundingClientRect().bottom+100,behavior:'instant'});
+      await waitFor(()=>video.paused,'Video did not pause outside the viewport');
+      const pausedAt=video.currentTime;
+      await new Promise(done=>setTimeout(done,400));
+      if(Math.abs(video.currentTime-pausedAt)>0.1) throw new Error('Video advanced while offscreen');
+      video.scrollIntoView({block:'center',behavior:'instant'});
+      await waitFor(()=>!video.paused && video.currentTime>pausedAt,'Video did not resume from its paused position');
       await Promise.race([video.play(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Video playback timed out')),10000))]);
-      return {available:true,paused:video.paused,readyState:video.readyState,width:video.videoWidth,height:video.videoHeight};
+      return {available:true,autoplay:true,offscreenPause:true,resumedFromSamePosition:true,paused:video.paused,readyState:video.readyState,width:video.videoWidth,height:video.videoHeight};
     })()` });
     if (playback.exceptionDetails) throw new Error(JSON.stringify(playback.exceptionDetails));
     manualPlayback = playback.result.value;

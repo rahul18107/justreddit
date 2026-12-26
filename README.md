@@ -14,6 +14,11 @@ Run `npm run build`, then `npm run start`. Open http://localhost:3000.
 The production server does not include the Next.js development overlay.
 Use `npm run dev` only when actively developing.
 
+SEO metadata, canonical-domain configuration, search-console verification and
+read-only validation are documented in [docs/seo.md](docs/seo.md). Placement
+button and loading measurements are in
+[docs/page-load-performance.md](docs/page-load-performance.md).
+
 ## Launch details
 
 Launch dates, staffed subreddits, and pack prices belong in `src/lib/launch.ts`.

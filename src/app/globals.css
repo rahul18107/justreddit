@@ -870,4 +870,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 main > section:not(#why-i-built-this) input:focus-visible, main > section:not(#why-i-built-this) button:focus-visible { outline:2px solid #aaa; outline-offset:3px; }
 @media(max-width:767px) { .audience-bento { grid-template-columns:1fr; } .bento-card { padding:26px; } }
 @media(max-width:560px) { .hero-inline-form { display:grid; grid-template-columns:1fr auto; gap:10px; padding:10px; } .role-switch { grid-column:1/-1; } .role-switch button { flex:1; } .hero-inline-form > input { width:100%; font-size:16px; padding-inline:5px; } .inline-submit { padding-inline:12px; } .inline-submit span { display:none; } .comment-toolbar { font-size:8px; padding:14px 16px; } .thread-question { padding:20px 18px; font-size:14px; gap:12px; } .wireframe-reply { padding:0 16px 20px; gap:10px; } .reply-content blockquote { font-size:13px; } .reply-meta { gap:7px; font-size:9px; } .reply-bottom { flex-wrap:wrap; } .bento-card h3 { font-size:32px; } .tier-card { padding:16px; } .tier-card strong { font-size:28px; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .fade-up, .float-soft, .pulse-line { animation:none; }
+}

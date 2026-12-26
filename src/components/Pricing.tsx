@@ -1,4 +1,5 @@
 import { WaitlistLink } from "@/components/WaitlistLink";
+import { CreatorCriteria } from "@/components/CreatorCriteria";
 import { packs } from "@/lib/launch";
 import "./PricingLayout.css";
 
@@ -39,6 +40,8 @@ export function Pricing() {
               <div><span>$0</span><small>to join</small></div>
               <div><small>Paid after</small><span>48h live</span></div>
             </div>
+
+            <CreatorCriteria className="mb-6" />
 
             <WaitlistLink role="creator" className="pricing-cta pricing-cta-secondary">
               Become a creator <span aria-hidden="true">&rarr;</span>

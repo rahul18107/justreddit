@@ -6,7 +6,7 @@ export const alt = "PaidReply — fund a brief, disclosed Reddit placements from
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const logo = await readFile(join(process.cwd(), "public/images/paidreply-logo-original.png"));
+const logo = await readFile(join(process.cwd(), "src/app/icon.png"));
 const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 const [bodyFont, displayFont] = await Promise.all([
   readFile(join(process.cwd(), "src/app/fonts/AlbertSans-Social.ttf")),
@@ -36,9 +36,9 @@ export default function OpenGraphImage() {
           <span style={{ fontSize: 28, fontWeight: 400 }}>PaidReply</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontFamily: "Alumni Sans", fontWeight: 700, fontSize: 72, lineHeight: 1.05 }}>Reddit that sells.</div>
+          <div style={{ fontFamily: "Alumni Sans", fontWeight: 700, fontSize: 72, lineHeight: 1.05 }}>Be the answer</div>
           <div style={{ fontFamily: "Alumni Sans", fontWeight: 700, fontSize: 48, lineHeight: 1.1, color: "#a3a3a3" }}>
-            Without the risk.
+            in your buyer&apos;s thread.
           </div>
           <div style={{ fontSize: 24, color: "#a3a3a3", maxWidth: 820 }}>
             Fund a brief. Vetted creators answer existing threads from their own accounts. Every placement disclosed.

@@ -10,18 +10,11 @@ export function HowItWorksVideo() {
     if (!video) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-    const saveBandwidth = connection?.saveData || /^(slow-2g|2g|3g)$/.test(connection?.effectiveType || "");
     let manuallyPaused = false;
     let visible = false;
-    let pageReady = false;
-    let startTimer: ReturnType<typeof setTimeout> | undefined;
 
     const syncPlayback = () => {
-      if (!pageReady) return;
-      if (visible && !document.hidden && !motion.matches && !manuallyPaused && !saveBandwidth) {
+      if (visible && !document.hidden && !motion.matches && !manuallyPaused) {
         void video.play().catch(() => {
           // Native controls remain available when autoplay is blocked.
         });
@@ -29,17 +22,6 @@ export function HowItWorksVideo() {
         video.pause();
       }
     };
-
-    // Let the document, styles and fonts finish before video competes for bandwidth.
-    // The poster and native play control are usable immediately on every connection.
-    const onPageLoad = () => {
-      startTimer = setTimeout(() => {
-        pageReady = true;
-        syncPlayback();
-      }, 250);
-    };
-    if (document.readyState === "complete") onPageLoad();
-    else window.addEventListener("load", onPageLoad, { once: true });
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -64,8 +46,6 @@ export function HowItWorksVideo() {
 
     return () => {
       observer.disconnect();
-      clearTimeout(startTimer);
-      window.removeEventListener("load", onPageLoad);
       motion.removeEventListener("change", syncPlayback);
       document.removeEventListener("visibilitychange", syncPlayback);
       video.removeEventListener("pause", onPause);
@@ -80,8 +60,8 @@ export function HowItWorksVideo() {
         className="block aspect-video w-full rounded-xl border border-border bg-[#090909] shadow-[0_24px_90px_-30px_rgba(255,255,255,0.06)] sm:rounded-2xl"
         width={1920}
         height={1080}
-        poster="/videos/paidreply-storyboard-poster.jpg"
-        preload="none"
+        poster="/videos/paidreply-storyboard-poster.webp"
+        preload="metadata"
         muted
         loop
         playsInline

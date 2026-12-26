@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
+import { isPreviewDeployment, pageMetadata, siteOrigin } from "@/lib/seo";
 import "./globals.css";
 
 const albert = localFont({
@@ -19,22 +21,25 @@ const alumni = localFont({
   display: "swap",
 });
 
-const description =
-  "Fund a brief, and vetted Reddit creators answer existing threads from their own accounts, with every paid partnership disclosed. $50 for 2 placements.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title: "PaidReply — Reddit marketplace for brands & creators",
-  description,
-  openGraph: {
-    title: "PaidReply — Reddit marketplace for brands & creators",
-    description,
-    type: "website",
+  ...pageMetadata("/"),
+  metadataBase: new URL(siteOrigin),
+  applicationName: "PaidReply",
+  category: "marketing",
+  robots: {
+    index: !isPreviewDeployment,
+    follow: !isPreviewDeployment,
+    googleBot: {
+      index: !isPreviewDeployment,
+      follow: !isPreviewDeployment,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "PaidReply — Reddit marketplace for brands & creators",
-    description,
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
 };
 
@@ -45,7 +50,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${albert.variable} ${alumni.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="google-tag-manager"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NT8ZJ49W"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

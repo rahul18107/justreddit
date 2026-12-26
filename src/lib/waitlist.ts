@@ -8,7 +8,11 @@ export type WaitlistSelection = {
 export const WAITLIST_EVENT = "paidreply:waitlist";
 
 export function selectWaitlist(selection: WaitlistSelection) {
+  const section = document.getElementById("waitlist");
+  if (!section) return false;
   window.dispatchEvent(new CustomEvent(WAITLIST_EVENT, { detail: selection }));
-  document.getElementById("waitlist")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+  // Avoid an interruptible animated scroll through several screens of content.
+  section.scrollIntoView({ behavior: "instant", block: "start" });
   window.history.replaceState(null, "", "#waitlist");
+  return true;
 }

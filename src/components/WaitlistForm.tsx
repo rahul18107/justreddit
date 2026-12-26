@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { WAITLIST_EVENT, type WaitlistRole, type WaitlistSelection } from "@/lib/waitlist";
 import "./WaitlistLayout.css";
 import { LiquidMorphSubmit } from "./LiquidMorphLink";
+import { CreatorCriteria } from "./CreatorCriteria";
 
 export function WaitlistForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const [role, setRole] = useState<WaitlistRole>("brand");
@@ -34,7 +35,10 @@ export function WaitlistForm({ googleEnabled = false }: { googleEnabled?: boolea
       setSaved(false);
       setError("");
       requestAnimationFrame(() => {
-        formRef.current?.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
+        // Touch keyboards can cover the form and move the viewport mid-jump.
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          formRef.current?.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
+        }
       });
     };
     window.addEventListener(WAITLIST_EVENT, receiveSelection);
@@ -111,6 +115,7 @@ export function WaitlistForm({ googleEnabled = false }: { googleEnabled?: boolea
           ))}
         </div>
       </fieldset>
+      {role === "creator" && <CreatorCriteria className="mb-6" />}
       <div className="waitlist-signup-fields">
         <label htmlFor="waitlist-email" className="sr-only">Your email</label>
         <input
@@ -126,7 +131,7 @@ export function WaitlistForm({ googleEnabled = false }: { googleEnabled?: boolea
           onChange={(event) => { setEmail(event.target.value); setSaved(false); setError(""); }}
           className="min-h-12 min-w-0 rounded-lg border border-border-strong bg-background px-4 py-3 text-base text-foreground placeholder:text-muted-dim"
         />
-        <LiquidMorphSubmit disabled={pending !== null} />
+        <LiquidMorphSubmit disabled={pending !== null} pending={pending === "email"} />
       </div>
       <div className="waitlist-google-option">
         <span className="waitlist-google-divider">or</span>
