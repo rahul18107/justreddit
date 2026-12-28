@@ -188,7 +188,7 @@ try {
   await setFilter(3,'all'); await until(`document.querySelectorAll('.discovery-post').length === 1`);
   await setFilter(0,'0'); await setFilter(2,'all'); await setFilter(1,'product-recommendations');
   await until(`document.querySelectorAll('.discovery-post').length === 1`);
-  assert.match(await evaluate(`document.querySelector('.discovery-post h4').textContent`), /favourite meeting note tools/);
+  assert.match(await evaluate(`document.querySelector('.discovery-post h3').textContent`), /favourite meeting note tools/);
   await setFilter(1,'all'); await until(`document.querySelectorAll('.discovery-post').length === 4`);
   await evaluate(`document.querySelector('.discovery-filter-options summary').click(); document.querySelector('.discovery-match-details summary').click()`);
   assert.equal(await evaluate(`document.querySelector('.discovery-match-details').open`),true,'Match explanation can be opened');

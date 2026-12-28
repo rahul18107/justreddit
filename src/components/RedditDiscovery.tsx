@@ -49,7 +49,7 @@ function QueryPlanDetails({ queries, children }: { queries: (DiscoveryQuery & { 
     {visibleCount > 6 && <p className="discovery-query-scroll-hint">Scroll the list to see all search queries.</p>}
     <div className="discovery-query-list" tabIndex={0} role="region" aria-label="Search queries by type">
       {visibleCategories.map(category => <section className="discovery-query-group" key={category}>
-        <h5>{QUERY_CATEGORY_LABELS[category] || category}<span>{queries.filter(query => query.category === category).length}</span></h5>
+        <h3>{QUERY_CATEGORY_LABELS[category] || category}<span>{queries.filter(query => query.category === category).length}</span></h3>
         <ul>{queries.filter(query => query.category === category).map(query => <li key={query.text}>
           <p className="discovery-query-text">{query.text}</p>
           {query.strategy === "broader" && <p className="discovery-query-reason">Broader category search</p>}
@@ -169,7 +169,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
           <div className="discovery-tool">
           {role === "brand" && <article className="discovery-card" aria-labelledby="brand-discovery-title" aria-busy={Boolean(brandBusy)}>
             <div className="discovery-card-top"><span>01</span><span className="discovery-free">Free preview</span></div>
-            <h3 id="brand-discovery-title">Start with your website.</h3>
+            <h2 id="brand-discovery-title">Start with your website.</h2>
             <p className="discovery-intro">We read your site, then find conversations your audience is already having.</p>
             <form onSubmit={inspectWebsite} className="discovery-form">
               <label htmlFor="discovery-website">Website</label>
@@ -184,7 +184,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
 
             {preview && <form className="discovery-review" onSubmit={confirmBrand}>
               <div className="discovery-review-label"><span className="discovery-check" aria-hidden="true">✓</span> Here’s what we found</div>
-              <h4>{preview.name}</h4>
+              <h3>{preview.name}</h3>
               <p className="discovery-summary">{preview.description}</p>
               {preview.product.audiences.length > 0 && <p className="discovery-audience-summary"><span>Audience</span>{preview.product.audiences.join(", ")}</p>}
               <details className="discovery-sources discovery-website-details"><summary>Website details</summary>
@@ -235,7 +235,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
 
           {role === "creator" && <article className="discovery-card discovery-creator" aria-labelledby="creator-discovery-title" aria-busy={creatorBusy}>
             <div className="discovery-card-top"><span>02</span><span className="discovery-free">Free preview</span></div>
-            <h3 id="creator-discovery-title">Start with your username.</h3>
+            <h2 id="creator-discovery-title">Start with your username.</h2>
             <p className="discovery-intro">Your karma, posts, and account age.</p>
             <CreatorCriteria showProfileLink={false} className="mt-5" />
             <form id="creator-profile-check" className="discovery-form scroll-mt-24" onSubmit={inspectCreator}>
@@ -249,7 +249,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
             {creatorBusy && <Status>Looking up your public Reddit profile…</Status>}
             {creatorError && <p id="creator-discovery-error" className="discovery-error" role="alert">{creatorError}</p>}
             {profile && <div className="discovery-profile" role="region" aria-label="Your Reddit profile preview" tabIndex={-1}>
-              <div className="discovery-profile-heading"><span className="discovery-avatar" aria-hidden="true">u/</span><div><h4>{profile.displayName || profile.handle}</h4><a href={profile.url} target="_blank" rel="noopener noreferrer">u/{profile.handle} ↗</a></div></div>
+              <div className="discovery-profile-heading"><span className="discovery-avatar" aria-hidden="true">u/</span><div><h3>{profile.displayName || profile.handle}</h3><a href={profile.url} target="_blank" rel="noopener noreferrer">u/{profile.handle} ↗</a></div></div>
               {profile.bio && <p className="discovery-bio">{profile.bio}</p>}
               <dl className="discovery-metrics">
                 <div><dt>Total karma</dt><dd>{metric(profile.totalKarma)}</dd></div>
@@ -267,7 +267,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
         </div>
 
         {role === "brand" && results && <div className="discovery-results" role="region" aria-labelledby="discovery-results-heading">
-          <header><h3 id="discovery-results-heading">Conversations your audience is having.</h3><span className="discovery-result-count">{visiblePosts.length} of {results.posts.length} posts</span></header>
+          <header><h2 id="discovery-results-heading">Conversations your audience is having.</h2><span className="discovery-result-count">{visiblePosts.length} of {results.posts.length} posts</span></header>
           {!results.posts.length && <p className="discovery-results-note">{jobProgress?.status === "paused" ? "Some searches are still pending. Check results to continue." : brandBusy === "posts" ? "Conversations appear as searches finish." : (results.queriesFailed || 0) > 0 ? (results.queriesSucceeded || 0) > 0 ? "Completed searches found no matches. Some searches could not finish." : "Searches could not complete. Please try again." : "No matching conversations found. Try different searches or a wider time window."}</p>}
           {results.posts.some(post => post.discoveryScope === "broader") && <p className="discovery-note">Includes related conversations from broader category searches.</p>}
           {jobProgress?.canContinue && !brandBusy && <div className="discovery-continue">
@@ -293,7 +293,7 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
           {results.posts.length > 0 && !visiblePosts.length && <p className="discovery-note" role="status">No conversations match these filters. Your retrieved results are preserved.</p>}
           <div className="discovery-posts">{visiblePosts.map(post => <article className="discovery-post" key={post.id}>
             <div className="discovery-post-meta"><span>r/{post.subreddit}</span><time dateTime={post.postedAt ?? undefined}>{post.postedAt ? dateLabel(post.postedAt) : "Date unavailable"}</time></div>
-            <h4><a href={post.url} target="_blank" rel="noopener noreferrer">{post.title}<span aria-hidden="true"> ↗</span></a></h4>
+            <h3><a href={post.url} target="_blank" rel="noopener noreferrer">{post.title}<span aria-hidden="true"> ↗</span></a></h3>
             {post.text && <p className="discovery-post-text">{post.text}</p>}
             <dl className="discovery-audience-scores"><div><dt>Audience fit</dt><dd>{post.audienceFitScore === undefined ? "Pending" : `${post.audienceFitScore}/100`}</dd></div><div><dt>Participation opportunity</dt><dd>{post.participationOpportunityScore === undefined ? "Pending" : `${post.participationOpportunityScore}/100`}</dd></div></dl>
             <p className="discovery-note">{post.discoveryScope === "broader" && "Broader category result · "}{(post.evaluationMode === "local-ai" || post.evaluationMode === "cloudflare-ai") ? "AI evaluated" : "Basic estimate"}</p>

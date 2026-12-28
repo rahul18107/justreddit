@@ -9,7 +9,7 @@ export function Pricing() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <div className="audience-bento">
           <article className="bento-card brand-bento">
-            <p className="bento-role">For brands</p>
+            <h2 className="bento-role">Reddit marketing for brands</h2>
             <h3 className="font-heading">Be in the thread your buyer reads.</h3>
             <p className="bento-intro">Real accounts with history there. Live threads. Your account never posts.</p>
 
@@ -31,7 +31,7 @@ export function Pricing() {
 
           <article className="bento-card creator-bento">
             <span className="founding-creator-badge">Founding 50, 95% for life.</span>
-            <p className="bento-role">For creators</p>
+            <h2 className="bento-role">For creators</h2>
             <h3 className="font-heading">Earn from the answers you write.</h3>
             <div className="earnings-display">95<span>%</span></div>
             <p className="earnings-caption">of each placement</p>

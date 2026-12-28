@@ -11,8 +11,10 @@ import { PaymentTerms } from "@/components/PaymentTerms";
 import { SiteFooter } from "@/components/SiteFooter";
 import { googleWaitlistEnabled } from "@/lib/waitlist-server";
 import { homeStructuredData } from "@/lib/seo";
+import { productFaqs } from "@/lib/site-content";
 
 const faqs = [
+  ...productFaqs,
   {
     q: "What is a placement?",
     a: "A placement is a Reddit post or comment created as part of a paid partnership. Creators receive 95% of the placement price for a post and 80% for a comment.",
@@ -83,7 +85,7 @@ export default function Home() {
 
           <div className="relative mx-auto max-w-6xl px-5 pb-8 pt-16 not-italic sm:px-8 sm:pb-12 sm:pt-24">
             <h1 className="fade-up fade-up-delay-1 mx-auto max-w-[62ch] text-center hero-headline text-[clamp(1.75rem,4.5vw,4.25rem)] font-bold not-italic leading-[1.08] tracking-tight text-foreground sm:whitespace-nowrap">
-              Be the answer in your buyer&apos;s thread.
+              Reddit marketing in your buyer&apos;s thread.
             </h1>
             <p className="fade-up fade-up-delay-2 mx-auto mt-6 max-w-[62ch] text-center text-base leading-relaxed text-muted sm:text-lg">
               Real accounts with history there. Every partnership disclosed.

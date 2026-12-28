@@ -82,7 +82,7 @@ export function FirstPlacements() {
             </div>
 
             <div className="reddit-post-content">
-              <h2 id="example-post-title">What do you use to keep notes from sales calls?</h2>
+              <p id="example-post-title" className="reddit-post-title">What do you use to keep notes from sales calls?</p>
               <div className="reddit-post-body">
                 <p>I keep losing what was agreed on calls and rewriting it after.</p>
               </div>

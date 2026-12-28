@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { productSummary } from "@/lib/site-content";
 
-const deployedOrigin = "https://justreddit.vercel.app";
+const deployedOrigin = "https://www.paidreply.app";
+const socialImage = `${deployedOrigin}/paidreply-reddit-marketing-clouds-og.png`;
+const socialImageAlt = "PaidReply Reddit marketing — Be the answer in your buyer's thread, against dark clouds.";
 
 export function resolveSiteOrigin(configured = process.env.NEXT_PUBLIC_SITE_URL): string {
   try {
@@ -9,6 +12,8 @@ export function resolveSiteOrigin(configured = process.env.NEXT_PUBLIC_SITE_URL)
     if (url.protocol !== "https:" || url.username || url.password ||
       url.hostname === "localhost" || url.hostname === "::1" || url.hostname === "[::1]" ||
       /^127\./.test(url.hostname)) return deployedOrigin;
+    // Retire the original deployment URL and normalize the primary domain.
+    if (url.origin === "https://justreddit.vercel.app" || url.origin === "https://paidreply.app") return deployedOrigin;
     return url.origin;
   } catch {
     return deployedOrigin;
@@ -20,12 +25,12 @@ export const isPreviewDeployment = process.env.VERCEL_ENV === "preview";
 
 export const publicPages = {
   "/": {
-    title: "PaidReply — Reddit marketing for brands & creators",
-    description: "Find relevant Reddit conversations and work with creators on disclosed paid placements. Start with 2 placements for $50. Join the PaidReply waitlist.",
+    title: "Reddit Marketing Platform for Authentic Conversations | PaidReply",
+    description: "PaidReply helps brands reach relevant Reddit conversations through transparent, disclosed partnerships with established Reddit accounts.",
   },
   "/brands": {
-    title: "Find Reddit conversations for your brand — PaidReply",
-    description: "Enter your website to discover Reddit discussions related to your product, audience, and the problems you solve. Review your profile before searching.",
+    title: "Reddit Marketing Tool for Brand Conversations | PaidReply",
+    description: "Use PaidReply's Reddit marketing tool to find discussions related to your product and audience. Review your website profile before searching Reddit.",
   },
   "/creators": {
     title: "Reddit creator profile checker & waitlist — PaidReply",
@@ -47,8 +52,15 @@ export const publicPages = {
 
 export type PublicPage = keyof typeof publicPages;
 
-export function pageMetadata(path: PublicPage): Metadata {
-  const { title, description } = publicPages[path];
+type ContentMetadata = {
+  path: `/${string}`;
+  title: string;
+  description: string;
+  // Available to future published blog articles; no draft/empty routes created.
+  article?: { publishedTime: string; modifiedTime?: string; authors: string[] };
+};
+
+export function contentMetadata({ path, title, description, article }: ContentMetadata): Metadata {
   return {
     title,
     description,
@@ -59,21 +71,26 @@ export function pageMetadata(path: PublicPage): Metadata {
       url: new URL(path, siteOrigin).href,
       siteName: "PaidReply",
       locale: "en_US",
-      type: "website",
+      ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
       images: [{
-        url: new URL("/opengraph-image", siteOrigin).href,
+        url: socialImage,
         width: 1200,
         height: 630,
-        alt: "PaidReply — disclosed Reddit placements for brands and creators",
+        type: "image/png",
+        alt: socialImageAlt,
       }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [{ url: new URL("/opengraph-image", siteOrigin).href, alt: "PaidReply — disclosed Reddit placements for brands and creators" }],
+      images: [{ url: socialImage, alt: socialImageAlt }],
     },
   };
+}
+
+export function pageMetadata(path: PublicPage): Metadata {
+  return contentMetadata({ path, ...publicPages[path] });
 }
 
 export function homeStructuredData() {
@@ -109,7 +126,38 @@ export function homeStructuredData() {
         description: publicPages["/"].description,
         isPartOf: { "@id": `${siteOrigin}/#website` },
         about: { "@id": `${siteOrigin}/#organization` },
+        mainEntity: { "@id": `${siteOrigin}/#service` },
+        mentions: { "@id": `${siteOrigin}/#discovery-application` },
         inLanguage: "en",
+      },
+      {
+        "@type": "Service",
+        "@id": `${siteOrigin}/#service`,
+        name: "PaidReply Reddit placements",
+        serviceType: "Reddit marketing through disclosed creator placements",
+        description: productSummary,
+        url: `${siteOrigin}/`,
+        provider: { "@id": `${siteOrigin}/#organization` },
+        audience: [
+          { "@type": "Audience", audienceType: "Brands" },
+          { "@type": "Audience", audienceType: "Reddit creators" },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteOrigin}/#discovery-application`,
+        name: "PaidReply Reddit conversation discovery",
+        url: `${siteOrigin}/brands`,
+        description: publicPages["/brands"].description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web browser",
+        publisher: { "@id": `${siteOrigin}/#organization` },
+        isPartOf: { "@id": `${siteOrigin}/#website` },
+        featureList: [
+          "Build a product profile from a public website URL or domain",
+          "Review the product profile before searching",
+          "Find related public Reddit conversations",
+        ],
       },
     ],
   };

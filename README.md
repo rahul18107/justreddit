@@ -19,6 +19,10 @@ read-only validation are documented in [docs/seo.md](docs/seo.md). Placement
 button and loading measurements are in
 [docs/page-load-performance.md](docs/page-load-performance.md).
 
+For the complete file inventory, `robots.txt`, `sitemap.xml`, optional AI
+reference files (`llms.txt`, `llms-full.txt`) and deployment steps, see the
+[SEO/AEO checklist](docs/seo-aeo-checklist.md).
+
 ## Launch details
 
 Launch dates, staffed subreddits, and pack prices belong in `src/lib/launch.ts`.

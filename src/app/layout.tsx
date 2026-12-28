@@ -50,6 +50,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${albert.variable} ${alumni.variable} h-full antialiased`}>
+      <head>
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
         <Script id="google-tag-init" strategy="afterInteractive">

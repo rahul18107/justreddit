@@ -731,7 +731,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
 .reddit-post-meta p:first-child > span { color: #909090; }
 .reddit-more { margin-left: auto; color: #b7b7b7; font-size: 12px; letter-spacing: 1px; }
 .reddit-post-content { margin-left: 41px; }
-.reddit-post-content h2 { margin-top: 8px; font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
+.reddit-post-content .reddit-post-title { margin-top: 8px; font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: pretty; }
 .reddit-post-body { display: grid; gap: 10px; margin-top: 16px; color: #c2c2c2; font-size: 15px; line-height: 1.5; }
 .reddit-post-actions, .reddit-comment-actions { display: flex; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 10px; width: fit-content; max-width: 100%; }
 .reddit-post-actions { margin-top: 24px; gap: 12px; }
@@ -766,7 +766,7 @@ main > section:not(#why-i-built-this) { --surface: #0b0b0b; --border: #242424; -
   .reddit-thread { padding: 16px; }
   .reddit-back { display: none; }
   .reddit-post-content { margin-left: 0; }
-  .reddit-post-content h2 { margin-top: 14px; font-size: 21px; }
+  .reddit-post-content .reddit-post-title { margin-top: 14px; font-size: 21px; }
   .reddit-post-body { font-size: 14px; line-height: 1.6; }
   .reddit-post-actions { gap: 7px; }
   .reddit-vote-control, .reddit-action-control { gap: 5px; padding-inline: 9px; font-size: 11px; }

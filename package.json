@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:waitlist": "node --test scripts/test-waitlist.mjs",
     "test:discovery": "node --test scripts/test-discovery.mjs",
+    "check:seo": "node scripts/check-site-seo.mjs",
     "check:ai": "node --env-file-if-exists=.env scripts/check-discovery-ai.mjs"
   },
   "dependencies": {

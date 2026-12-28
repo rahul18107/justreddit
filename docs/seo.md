@@ -2,10 +2,17 @@
 
 All six public pages have unique titles and descriptions, self-referencing
 canonical URLs, Open Graph metadata, and X/Twitter large-image previews.
-The existing generated social card is shared and each page has its own preview
-title and description. Branded favicon, app icon and Apple touch icon are served
-locally. The home page includes Organization, WebSite and WebPage JSON-LD.
+The static `/paidreply-reddit-marketing-clouds-og.png` card is shared. The homepage uses
+the requested Reddit Marketing title and disclosure-focused description; other pages retain their
+own preview titles and descriptions. Branded favicon, app icon and Apple touch icon are served
+locally. The home page includes Organization, WebSite, WebPage, Service and SoftwareApplication JSON-LD.
 There are no invented reviews, ratings, business addresses, or search actions.
+
+The complete SEO/AEO file inventory, reference-document behavior and deployment
+checklist are in [seo-aeo-checklist.md](seo-aeo-checklist.md).
+The current keyword optimization, validation and remaining owner actions are in
+[reddit-marketing-seo.md](reddit-marketing-seo.md); future content architecture is
+in [the blog guide](../content/blog/README.md).
 
 `src/lib/seo.ts` is the shared source for metadata and sitemap routes.
 `/sitemap.xml` lists only the six canonical public pages. `/robots.txt` allows
@@ -16,16 +23,19 @@ or AI request to be crawled.
 
 ## Production settings
 
-- Set `NEXT_PUBLIC_SITE_URL=https://justreddit.vercel.app` in Vercel Production.
+- Set `NEXT_PUBLIC_SITE_URL=https://www.paidreply.app` in Vercel Production.
   Change it if a custom domain becomes the primary domain. Rebuild/redeploy
   after changing it. Missing, invalid, HTTP or localhost values safely use the
   current public origin above instead of publishing localhost URLs.
+  The original `justreddit.vercel.app` and bare `paidreply.app` origins normalize
+  to `https://www.paidreply.app`. Social images always use the primary public
+  `https://www.paidreply.app/paidreply-reddit-marketing-clouds-og.png` URL.
 - Optional `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` accept the
   content value from the corresponding webmaster verification meta tag.
   They are public verification identifiers, not API credentials. DNS
   verification is also possible and requires no app variable.
 - After deployment, verify site ownership in Google Search Console and submit
-  `https://justreddit.vercel.app/sitemap.xml`. Repeat for the primary custom
+  `https://www.paidreply.app/sitemap.xml`. Repeat for the primary custom
   domain if it changes. This ownership step cannot be completed without access
   to the owner's search-console account or DNS.
 - Inspect the deployed home, brands and creators URLs in Search Console and
@@ -34,6 +44,9 @@ or AI request to be crawled.
 
 Keep all local settings in the single ignored `.env` file. No paid SEO services
 were added.
+
+The card is a committed 1200 × 630 PNG, not a runtime image or screenshot.
+See [design/README.md](design/README.md) for the supplied artwork, removed legacy assets and deployment verification.
 
 ## Google Tag Manager
 
@@ -65,6 +78,8 @@ node scripts/check-site-browser.mjs
 custom canonical origin. The SEO check reads all six routes, checks unique
 metadata, canonical and social URLs, structured JSON, headings, image alt text,
 fragment links, sitemap entries, robots rules, image responses and a real 404.
+It also checks the AI reference text files, API/auth noindex headers and
+agreement between the new visible product FAQs and reference answers.
 The browser check exercises desktop/mobile CTAs, role selection, mocked signup
 failure and retry, reduced motion and a native anchor with JavaScript disabled.
 It never creates a real signup or invokes a discovery provider.
