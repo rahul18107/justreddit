@@ -117,7 +117,7 @@ export default function Home() {
               >
                 <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-[#161616]/55 sm:text-[10px]">For brands</span>
                 <span aria-hidden="true" className="text-[#161616]/30">·</span>
-                <span className="whitespace-nowrap">Find threads</span>
+                <span className="whitespace-nowrap">Reddit Brand Monitoring</span>
                 <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
               </Link>
               <Link
@@ -139,9 +139,6 @@ export default function Home() {
         <section id="waitlist" aria-labelledby="waitlist-heading" className="scroll-mt-20">
           <div className="waitlist-content">
             <h2 id="waitlist-heading" className="font-heading text-4xl tracking-tight sm:text-5xl">Get in before launch</h2>
-            <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-              Brands and creators start on December 15, 2026.
-            </p>
             <WaitlistForm googleEnabled={googleWaitlistEnabled()} />
           </div>
         </section>

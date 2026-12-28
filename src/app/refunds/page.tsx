@@ -22,8 +22,8 @@ export default function RefundsPage() {
           In that case there is <strong className="text-foreground">no creator payout</strong> for that placement.
         </li>
         <li>
-          If the comment stays live for 48 hours, the creator is paid 95% of the placement price and
-          PaidReply keeps 5%.
+          If the placement stays live for 48 hours, creators receive 95% of the placement price for posts
+          and 80% for comments. PaidReply keeps 5% for posts and 20% for comments.
         </li>
       </ul>
       <h2 className="pt-4 font-heading text-2xl text-foreground">Creator responsibility</h2>

@@ -128,7 +128,7 @@ def scene(index, t):
             avatar(c, 595, y+47, initials)
             text(c, (638, y+24), name, 22, WHITE, "bold")
             text(c, (638, y+56), karma, 14, MUTED)
-            text(c, (638, y+81), "1 placement / creator keeps 95%", 15, MUTED)
+            text(c, (638, y+81), "Creator: 95% posts / 80% comments", 15, MUTED)
             if t > 1.4+j*.6:
                 c.ellipse((1036, y+38, 1064, y+66), fill="#292929")
                 check(c, 1050, y+52, ease((t-1.4-j*.6)/.4), size=10)
@@ -161,14 +161,14 @@ def scene(index, t):
             text(c, (257, y+11), label, 17, MUTED)
             check(c, 550, y+24, ease((t-.6-j*.3)/.5), size=10)
         text(c, (670, 315), "CREATOR PAYOUT", 13, MUTED)
-        text(c, (670, 348), "95%", 58, WHITE, "serif")
+        text(c, (670, 348), "95% / 80%", 58, WHITE, "serif")
         text(c, (674, 431), "After the 48-hour delivery check.", 18, MUTED)
         c.rounded_rectangle((674, 485, 1032, 493), 4, fill="#303030")
         fill = 340*ease((t-.5)/1.5)
         if fill > 8:
             c.rounded_rectangle((674, 485, 674+fill, 493), 4, fill=WHITE)
-        text(c, (674, 516), "Per placement", 15, WHITE)
-        text(c, (1032, 516), "Platform 5%", 15, MUTED, anchor="ra")
+        text(c, (674, 516), "Posts / comments", 15, WHITE)
+        text(c, (1032, 516), "Platform 5% / 20%", 15, MUTED, anchor="ra")
         text(c, (640, 592), "Charged on go-live / Automatic full refund if removed inside 48h", 14, MUTED, anchor="mm")
 
     im.paste(layer.crop((0, 260, W, 610)), (0, 260+round(lift)))

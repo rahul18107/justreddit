@@ -37,7 +37,7 @@ function CheckRedditPost({ removed }: { removed: boolean }) {
       <footer className="payment-check-footer">
         <RedditAvatar kind="creator" className="payment-check-avatar" />
         <span className="payment-check-username">u/quiet_ledger</span>
-        <span className="payment-check-state">{removed ? "Removed · refunded in full" : "Live · creator paid 95%"}</span>
+        <span className="payment-check-state">{removed ? "Removed · refunded in full" : "Live · 95% post payout"}</span>
       </footer>
     </article>
   );

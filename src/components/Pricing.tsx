@@ -30,12 +30,12 @@ export function Pricing() {
           </article>
 
           <article className="bento-card creator-bento">
-            <span className="founding-creator-badge">Founding 50, 95% for life.</span>
+            <span className="founding-creator-badge">95% for posts. 80% for comments.</span>
             <h2 className="bento-role">For creators</h2>
             <h3 className="font-heading">Earn from the answers you write.</h3>
             <div className="earnings-display">95<span>%</span></div>
-            <p className="earnings-caption">of each placement</p>
-            <p className="creator-standard-terms">The first 50 approved creators keep 95% for life. After the first 50, creators keep 80%.</p>
+            <p className="earnings-caption">of each post · 80% of each comment</p>
+            <p className="creator-standard-terms">Creators receive 95% of the placement price for posts and 80% for comments.</p>
             <div className="creator-metrics">
               <div><span>$0</span><small>to join</small></div>
               <div><small>Paid after</small><span>48h live</span></div>

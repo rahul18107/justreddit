@@ -43,6 +43,34 @@ for (const path of paths) {
     assert.equal(description, 'PaidReply helps brands reach relevant Reddit conversations through transparent, disclosed partnerships with established Reddit accounts.');
     assert.match(DomUtils.textContent(tags.find(node => node.name === 'h1')), /Reddit marketing/i);
   }
+  if (path === '/brands') {
+    assert.equal(title, 'Reddit Brand Monitoring – Find Conversations About Your Brand | PaidReply');
+    assert.equal(description, 'Discover Reddit threads where people discuss your brand, mention your products, compare competitors, and ask for recommendations.');
+    assert.equal(DomUtils.textContent(tags.find(node => node.name === 'h1')), 'Find Conversations About Your Brand on Reddit');
+    assert.equal(DomUtils.textContent(tags.find(node => node.name === 'h2')), 'Discover Reddit Discussions About Your Brand');
+    const visibleText = DomUtils.textContent(tags.find(node => node.name === 'main'));
+    for (const phrase of ['Reddit brand monitoring', 'Reddit brand mentions', 'Reddit thread finder', 'competitor comparisons', 'product recommendations', 'never names your product', 'Searches run when you request them.']) {
+      assert.ok(visibleText.includes(phrase), `Brand search intent is server-rendered: ${phrase}`);
+    }
+    const scripts = tags.filter(node => node.name === 'script' && node.attribs.type === 'application/ld+json');
+    assert.equal(scripts.length, 1, 'One brand structured-data graph');
+    const data = JSON.parse(DomUtils.textContent(scripts[0]));
+    assert.equal(data['@context'], 'https://schema.org');
+    assert.deepEqual(data['@graph'].map(node => node['@type']), ['WebPage', 'WebApplication']);
+    const [page, app] = data['@graph'];
+    assert.equal(page.url, `${expectedOrigin}/brands`);
+    assert.equal(page.name, title);
+    assert.equal(page.description, description);
+    assert.equal(page.mainEntity['@id'], app['@id']);
+    assert.equal(app['@id'], `${expectedOrigin}/#discovery-application`);
+    assert.equal(app.url, page.url);
+    assert.equal(app.applicationCategory, 'BusinessApplication');
+    assert.equal(app.featureList.length, 4);
+    for (const node of data['@graph']) {
+      for (const field of ['aggregateRating', 'review', 'offers']) assert.equal(node[field], undefined, `No invented ${field}`);
+    }
+    assert.ok(tags.some(node => node.name === 'a' && node.attribs.href === '/'), 'Brand page links home');
+  }
   assert.equal(meta('og:title'), shareTitle);
   assert.equal(meta('og:description'), shareDescription);
   assert.equal(meta('og:type'), 'website');
@@ -87,6 +115,7 @@ for (const path of paths) {
   assets.add(new URL(meta('og:image')).pathname + new URL(meta('og:image')).search);
   assets.add(new URL(meta('twitter:image')).pathname);
   if (path === '/') {
+    assert.ok(tags.some(node => node.name === 'a' && node.attribs.href === '/brands' && DomUtils.textContent(node).includes('Reddit Brand Monitoring')), 'Descriptive homepage link to brand discovery');
     const data = JSON.parse(DomUtils.textContent(tags.find(node => node.name === 'script' && node.attribs.type === 'application/ld+json')));
     assert.equal(data['@context'], 'https://schema.org');
     const graph = data['@graph'];
