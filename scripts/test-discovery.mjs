@@ -839,6 +839,60 @@ test("a lost submission response is recovered from the exact Monid run without a
   assert.equal(paths.filter(path => path.includes("runs/")).length, 2);
 });
 
+test("recovery reads past a slow or expired neighbouring receipt without replaying searches", async t => {
+  diagnosticSetup(t); process.env.MONID_API_KEY = "test_receipt_recovery";
+  const { provider } = modules();
+  const submitted = Date.now();
+  const action = { endpoint: "/free/reddit/search", body: { query: "Reddit marketing brands", limit: 10, postedWithin: "this-month" } };
+  const ids = ["01ARZ3NDEKTSV4RRFFQ69G5FAW", "01ARZ3NDEKTSV4RRFFQ69G5FAV"];
+  for (const failure of ["timeout", "expired"]) {
+    const paths = [];
+    const adapter = provider.createMonidProvider(async (url, options) => {
+      paths.push(url); assert.equal(options.method, "GET");
+      if (url.includes("runs?")) return Response.json({ items: ids.map((runId, index) => ({ runId, provider: "sft", endpoint: action.endpoint, createdAt: new Date(submitted + index).toISOString() })) });
+      if (url.endsWith(ids[0])) {
+        if (failure === "timeout") throw new DOMException("Slow unrelated receipt", "TimeoutError");
+        return Response.json({}, { status: 404 });
+      }
+      return Response.json({ runId: ids[1], provider: "sft", endpoint: action.endpoint, status: "COMPLETED", input: { body: action.body }, providerResponse: { httpStatus: 200 }, output: { posts: [rawPost("saved", "Actual saved conversation")] } });
+    });
+    const run = await adapter.recover(action, submitted);
+    assert.equal(run.state, "complete"); assert.equal(run.output.posts[0].id, "saved");
+    assert.equal(paths.length, 3); assert.equal(paths.filter(path => path.endsWith("/run")).length, 0);
+  }
+});
+
+test("recovery preserves retryable read errors and respects rate limiting instead of reporting no match", async t => {
+  diagnosticSetup(t); process.env.MONID_API_KEY = "test_receipt_errors";
+  const { provider } = modules(); const submitted = Date.now();
+  const action = { endpoint: "/free/reddit/search", body: { query: "Reddit marketing brands" } };
+  for (const rateLimited of [false, true]) {
+    let reads = 0;
+    const adapter = provider.createMonidProvider(async url => {
+      if (url.includes("runs?")) return Response.json({ items: ["01ARZ3NDEKTSV4RRFFQ69G5FAW", "01ARZ3NDEKTSV4RRFFQ69G5FAV"].map(runId => ({ runId, provider: "sft", endpoint: action.endpoint, createdAt: new Date(submitted).toISOString() })) });
+      reads++;
+      if (rateLimited) return Response.json({}, { status: 429, headers: { "Retry-After": "7" } });
+      throw new DOMException("Receipt read timed out", "TimeoutError");
+    });
+    await assert.rejects(adapter.recover(action, submitted), error => rateLimited ? error.status === 429 && error.details.retryAfterMs === 7000 : error.details.code === "request_timeout");
+    assert.equal(reads, rateLimited ? 1 : 2);
+  }
+});
+
+test("a recovered running receipt clears the stale submission timeout message", async t => {
+  const { engine, shared, tick } = diagnosticSetup(t); let submissions = 0;
+  const provider = { id: "fake-free", start: async () => { submissions++; throw new shared.DiscoveryError("The Monid request exceeded its time limit.", 504, { code: "request_timeout", retryable: true, uncertainSubmission: true }); }, recover: async () => ({ state: "running", runId: "accepted-receipt", httpStatus: 200 }), poll: async () => ({ state: "complete", notFound: true }) };
+  const job = await engine.createDiscoveryJob(sampleProduct(), [], "this-month");
+  await engine.advanceDiscoveryJob(job.jobId, provider); tick();
+  const recovering = await engine.advanceDiscoveryJob(job.jobId, provider);
+  assert.equal(recovering.results.queryStatuses[0].state, "recovering");
+  assert.match(recovering.results.queryStatuses[0].failureReason, /Checking Monid's saved run/);
+  tick(); const running = await engine.advanceDiscoveryJob(job.jobId, provider);
+  assert.equal(running.results.queryStatuses[0].state, "running");
+  assert.equal(running.results.queryStatuses[0].failureReason, undefined);
+  assert.equal(submissions, 1);
+});
+
 test("network failures differ from timeouts and do not leak API secrets in structured logs", async t => {
   const logs = []; t.mock.method(console, "info", line => logs.push(JSON.parse(line)));
   process.env.MONID_API_KEY = "private_key_must_not_appear";

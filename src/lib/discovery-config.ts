@@ -29,6 +29,7 @@ export function discoveryConfig() {
     minRelevance: integer("DISCOVERY_MIN_RELEVANCE", 40, 0, 100),
     minAudienceFit: integer("DISCOVERY_MIN_AUDIENCE_FIT", integer("DISCOVERY_MIN_RELEVANCE", 40, 0, 100), 0, 100),
     requestTimeout: integer("DISCOVERY_REQUEST_TIMEOUT_MS", 25000, 1000, 30000),
+    receiptTimeout: integer("DISCOVERY_RECEIPT_TIMEOUT_MS", 10000, 1000, 15000),
     jobLifetime: 15 * 60 * 1000,
     cacheLifetime: 15 * 60 * 1000,
     workspace: process.env.MONID_WORKSPACE_ID || "default",

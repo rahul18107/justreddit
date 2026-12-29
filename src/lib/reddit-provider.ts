@@ -65,7 +65,7 @@ export function createMonidProvider(transport: typeof fetch = fetch): RedditProv
       response = await transport(`https://api.monid.ai/v1/${path}`, {
         method: body ? "POST" : "GET", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         ...(body ? { body: JSON.stringify(body) } : {}), redirect: "error",
-        signal: AbortSignal.timeout(Math.max(1, Math.min(remaining, path === "run" ? discoveryConfig().requestTimeout : Math.min(path === "inspect" ? 8000 : 6000, discoveryConfig().requestTimeout)))), cache: "no-store",
+        signal: AbortSignal.timeout(Math.max(1, Math.min(remaining, path === "run" ? discoveryConfig().requestTimeout : path === "inspect" ? Math.min(8000, discoveryConfig().requestTimeout) : discoveryConfig().receiptTimeout))), cache: "no-store",
       });
       const retry = retryAfterMs(response.headers.get("retry-after"));
       if (response.status === 429) {
@@ -160,13 +160,26 @@ export function createMonidProvider(transport: typeof fetch = fetch): RedditProv
       const matches = items.filter(item => item.provider === "sft" && item.endpoint === action.endpoint && validRunId(item.runId) &&
         Date.parse(String(item.createdAt)) >= submittedAt - 5000 && Date.parse(String(item.createdAt)) <= submittedAt + discoveryConfig().requestTimeout + 10000)
         .sort((a, b) => Math.abs(Date.parse(String(a.createdAt)) - submittedAt) - Math.abs(Date.parse(String(b.createdAt)) - submittedAt));
+      let receiptFailure: unknown;
       for (const item of matches.slice(0, 3)) {
-        const { data: detail, httpStatus } = await call(`runs/${item.runId}`, undefined, context);
+        let receipt;
+        try {
+          receipt = await call(`runs/${item.runId}`, undefined, context);
+        } catch (error) {
+          // Nearby submissions may belong to another concurrent query. A slow or
+          // expired receipt must not prevent reading this query's completed run.
+          if (!(error instanceof DiscoveryError) || (!error.details.retryable && error.details.code !== "run_not_found") || error.status === 429) throw error;
+          receiptFailure = error;
+          continue;
+        }
+        const { data: detail, httpStatus } = receipt;
+        if (detail.runId !== item.runId) throw new DiscoveryError("The Monid receipt does not match the requested run.", 502, { code: "run_reference_mismatch", retryable: false, httpStatus });
         if (detail.provider === "sft" && detail.endpoint === action.endpoint && canonical(record(detail.input).body ?? detail.input) === canonical(action.body)) {
-          discoveryLog("provider_submission_recovered", { provider: "monid-free-reddit", endpoint: action.endpoint, query: typeof action.body.query === "string" ? action.body.query : undefined });
+          discoveryLog("provider_submission_recovered", { provider: "monid-free-reddit", endpoint: action.endpoint, query: typeof action.body.query === "string" ? action.body.query : undefined, state: String(detail.status), httpStatus, providerHttpStatus: optionalNumber(record(detail.providerResponse).httpStatus) ?? undefined });
           return normalize(detail, httpStatus, context);
         }
       }
+      if (receiptFailure) throw receiptFailure;
       return null;
     },
   };

@@ -51,7 +51,10 @@ function publicJob(job: Job): DiscoveryJobView {
     state: operation.state === "done" ? operation.resultCount === 0 ? "empty" : "succeeded" : operation.state === "starting" ? "running" : operation.state === "queued" && operation.attempts > 0 ? "retrying" : operation.state,
     attempts: operation.attempts, retryCount: Math.max(0, operation.attempts - 1), resultCount: operation.resultCount || 0,
     durationMs: operation.firstStartedAt || operation.startedAt ? Math.max(0, (operation.completedAt || Date.now()) - (operation.firstStartedAt || operation.startedAt!)) : undefined,
-    httpStatus: operation.httpStatus, providerHttpStatus: operation.providerHttpStatus, failureReason: operation.failureReason,
+    httpStatus: operation.httpStatus, providerHttpStatus: operation.providerHttpStatus,
+    failureReason: operation.state === "recovering" ? "The initial response was lost. Checking Monid's saved run without submitting again."
+      : operation.state === "running" && operation.failureReason ? "The last result check failed. Waiting to check the same Monid run again."
+      : operation.failureReason,
     nextAttemptAt: ["queued", "recovering", "running"].includes(operation.state) && operation.nextAt > Date.now() ? new Date(operation.nextAt).toISOString() : undefined,
   }));
   const waiting = job.actions.filter(operation => ["queued", "running", "recovering"].includes(operation.state)).map(operation => Math.max(operation.nextAt, operation.state === "queued" ? job.blockedUntil || 0 : 0));
@@ -401,6 +404,7 @@ export async function advanceDiscoveryJob(id: string, provider: RedditProvider =
           if (run.state === "running") {
             if (operation.firstStartedAt && Date.now() - operation.firstStartedAt > config.runTimeout) { fail(operation, "exceeded the total query time limit."); return; }
             operation.state = "running"; operation.runId = run.runId; operation.nextAt = Date.now() + 2500;
+            operation.failureReason = undefined; operation.failureCode = undefined;
             log("query_running");
           } else {
             operation.resultCount = ingest(job, operation, run);

@@ -24,6 +24,7 @@ Current defaults, also applied in the single ignored `.env`:
 | `DISCOVERY_JOB_TIMEOUT_MS` | 55000 |
 | `DISCOVERY_SEARCH_BUDGET_MS` | 35000 |
 | `DISCOVERY_REQUEST_TIMEOUT_MS` | 25000 |
+| `DISCOVERY_RECEIPT_TIMEOUT_MS` | 10000, independently configurable for read-only history/result requests |
 | `DISCOVERY_AI_EVALUATION_TIMEOUT_MS` | 15000 per batch, bounded by remaining job time |
 | `DISCOVERY_POLL_INTERVAL_MS` | 350 when work is ready |
 | `DISCOVERY_ENRICHMENT` | false for optional comments/community feeds |
@@ -82,3 +83,28 @@ successful: the first local recovery test had outbound-network restrictions and
 its uncertain submissions were not replayed. UI regression coverage checks the
 pending message, explicit continuation, and absence of duplicate search creation.
 No paid endpoints, extra model fallback, or quota resets were added.
+
+## Completed runs and lost responses (December 29, 2026)
+
+A read-only check of the reported workspace found recent Reddit search runs
+completed with provider HTTP 200 after 19.3 and 27.6 seconds. The latter exceeds
+the 25-second submission-response timeout: the provider can finish even though
+the app has lost its original connection. Reading a completed receipt took
+4.4 seconds in this check. These are observations, not latency guarantees.
+
+Previously all receipt reads had a fixed six-second timeout, and any failed
+candidate read aborted recovery before checking the next candidate. Nearby runs
+can belong to the other concurrently submitted query. Recovery now skips a slow
+or expired neighbouring receipt and checks the remaining candidates, still capped
+at three and bounded by the same search deadline. If no candidate can be
+confirmed, read failures remain errors rather than becoming empty search results.
+HTTP 429 stops recovery immediately and retains Retry-After handling. Exact input,
+provider, endpoint and run ID checks prevent using unrelated results.
+
+Receipt reads now use `DISCOVERY_RECEIPT_TIMEOUT_MS` (default 10 seconds, maximum
+15 seconds); the 25-second submission timeout, two-query execution concurrency,
+retry limits and preview deadlines are unchanged. Recovering queries explain that
+the app is checking saved Monid runs without resubmitting. Once a running receipt
+is recovered, its stale submission-timeout message is cleared. A paused preview
+still needs **Check results** to continue; Monid's dashboard cannot update the app
+by itself.
