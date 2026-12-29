@@ -95,6 +95,7 @@
 .discovery-joined strong { color: #ccc; font-weight: 400; }
 .discovery-page .discovery-results { max-width: 1060px; margin-inline: auto; }
 .discovery-results { margin-top: 35px; padding-top: 30px; border-top: 1px solid #242424; }
+.discovery-section .discovery-results:focus { outline: none; }
 .discovery-results > header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .discovery-results h2 { font-size: clamp(23px, 3vw, 30px); line-height: 1.2; letter-spacing: -.035em; margin-top: 10px; font-weight: 600; }
 .discovery-result-count { flex-shrink: 0; color: #aaa; border: 1px solid #333; padding: 6px 9px; border-radius: 5px; font-size: 11px; }

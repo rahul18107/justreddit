@@ -115,105 +115,81 @@ try {
       if (url.includes('/api/discover/jobs/')) {
         if (JSON.parse(options.body || '{}').resume) { window.__resumeChecks=(window.__resumeChecks||0)+1; window.__pauseNextSearch=false; window.__jobSteps=1; return new Response(JSON.stringify(job('discovering','running',[]))); }
         window.__jobSteps++; const stages = ['discovering','evaluating','ranking','complete']; const stage = stages[Math.min(window.__jobSteps - 1, 3)];
-        if (stage === 'complete' && window.__pauseNextSearch) return new Response(JSON.stringify({...job('complete','paused',[]),canContinue:true,results:{...baseResults,posts:[],queriesSucceeded:0,queriesFailed:0,queriesEmpty:0,aiEvaluation:{state:'pending',evaluated:0,total:0,reason:'Waiting for confirmed search results.'}}}));
-        return new Response(JSON.stringify(job(stage,stage === 'complete' ? 'complete' : 'running',stage === 'complete' ? baseResults.posts : [])));
+        if (stage === 'complete' && (window.__pauseNextSearch || window.__resultMode==='bounded')) return new Response(JSON.stringify({...job('complete','paused',[]),canContinue:true,results:{...baseResults,posts:[],queriesSucceeded:0,queriesFailed:0,queriesEmpty:0,aiEvaluation:{state:'pending',evaluated:0,total:0,reason:'Waiting for confirmed search results.'}}}));
+        if (stage === 'complete' && ['empty','failed'].includes(window.__resultMode)) return new Response(JSON.stringify({...job('complete',window.__resultMode==='failed'?'unavailable':'complete',[]),results:{...baseResults,posts:[],queriesSucceeded:window.__resultMode==='failed'?0:3,queriesEmpty:window.__resultMode==='failed'?0:3,queriesFailed:window.__resultMode==='failed'?2:0}}));
+        if (stage === 'complete' && window.__resultMode==='partial') return new Response(JSON.stringify({...job('complete','partial',baseResults.posts),results:{...baseResults,warnings:['A provider query failed'],queriesFailed:1}}));
+        return new Response(JSON.stringify(job(stage,stage === 'complete' ? 'complete' : 'running',stage === 'complete' ? baseResults.posts : baseResults.posts.slice(0,1))));
       }
       return new Response(JSON.stringify(fixtures[url]), { headers: { 'Content-Type': 'application/json' } });
     };
   })()`);
+  const assertSimple = async () => {
+    assert.equal(await evaluate(`document.querySelectorAll('.discovery-review, .discovery-query-plan, .discovery-search-details, .discovery-filter-options, .discovery-audience-scores, .discovery-match-details, #discovery-topics, #discovery-window, .discovery-continue').length`), 0, 'No review, queries, diagnostics, filters or continuation controls');
+  };
+  const submit = async () => {
+    await until(`!document.querySelector('#discovery-website').disabled`);
+    await evaluate(`document.querySelector('#discovery-website').form.requestSubmit()`);
+  };
   await fill('#discovery-website', 'brand.com');
-  await until(`!document.querySelector('button[aria-label="Read website"]').disabled`);
-  await evaluate(`document.querySelector('#discovery-website').form.requestSubmit()`);
-  await until(`Boolean(document.querySelector('.discovery-review'))`);
-  assert.deepEqual(await evaluate('window.__discoveryCalls'), ['/api/discover/website']);
-  assert.match(await evaluate(`document.querySelector('.discovery-product-details').textContent`), /sales teams/);
-  assert.match(await evaluate(`document.querySelector('.discovery-query-plan summary').textContent`), /Search queries.*18/);
-  assert.match(await evaluate(`document.querySelector('.discovery-review').textContent`), /Audience ecosystem/);
-  assert.equal(await evaluate(`document.querySelector('.discovery-query-plan').open`), false, 'Search queries start closed');
-  assert.equal(await evaluate(`document.querySelector('.discovery-website-details').open`), false, 'Website details start closed');
-  assert.equal(await evaluate(`document.querySelector('.discovery-query-list').checkVisibility()`), false, 'Long query list is hidden initially');
-  assert.equal(await evaluate(`document.querySelector('.discovery-audience-summary').checkVisibility()`),true,'Essential audience remains visible');
-  await screenshot('discovery-simple-review.png');
-  await evaluate(`document.querySelector('.discovery-query-plan summary').click()`);
-  assert.equal(await evaluate(`(() => { const list=document.querySelector('.discovery-query-list'); return list.scrollHeight>list.clientHeight && getComputedStyle(list).overflowY==='auto'; })()`), true, 'Long query plan scrolls inside its panel');
-  await evaluate(`document.querySelector('.discovery-query-list').scrollTop=10000`);
-  assert.ok(await evaluate(`document.querySelector('.discovery-query-list').scrollTop`)>0);
-  await evaluate(`(() => { const select=document.querySelector('.discovery-query-toolbar select'); select.value='recommendation'; select.dispatchEvent(new Event('change',{bubbles:true})); })()`);
-  await until(`document.querySelectorAll('.discovery-query-group').length===1`);
-  assert.match(await evaluate(`document.querySelector('.discovery-query-list').textContent`), /favourite meeting note tools/);
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.discovery-query-toolbar select')).backgroundImage!=='none'`),true,'Dropdown arrow is visible');
-  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.discovery-query-plan summary'),'::after').content!=='none'`),true,'Expand control is visible');
-  await evaluate(`document.querySelector('.discovery-query-plan summary').click()`);
-  assert.equal(await evaluate(`document.querySelector('.discovery-query-plan').open`),false);
-  await evaluate(`document.querySelector('.discovery-query-plan summary').click(); const select=document.querySelector('.discovery-query-toolbar select'); select.value='all'; select.dispatchEvent(new Event('change',{bubbles:true}));`);
-  await until(`document.querySelectorAll('.discovery-query-group').length===4`);
-  await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
-  await screenshot('discovery-query-review-mobile.png');
-  assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'),false,'Expanded query plan fits mobile');
-  await evaluate(`window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})`);
-  assert.ok(await evaluate('scrollY')>0,'Review page scrolls normally');
-  await evaluate(`document.querySelector('#discovery-window').scrollIntoView({block:'center',behavior:'instant'})`);
-  assert.equal(await evaluate(`(() => {const r=document.querySelector('#discovery-window').getBoundingClientRect(); return r.top>=64 && r.bottom<=innerHeight;})()`),true,'Confirmation controls remain reachable');
-  await evaluate(`document.querySelector('.discovery-query-plan summary').click()`);
-  await screenshot('discovery-simple-review-mobile.png');
-  await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1050, deviceScaleFactor: 1, mobile: false });
-  await screenshot('discovery-product-review.png');
-  await evaluate(`document.querySelector('#discovery-topics').form.requestSubmit()`);
-  await until(`Boolean(document.querySelector('.discovery-progress'))`);
-  assert.equal(await evaluate(`document.querySelectorAll('.discovery-progress li').length`), 0, 'Progress is a single concise status');
+  await submit();
+  await until(`window.__jobSteps>=1`);
+  assert.equal(await evaluate(`Boolean(document.querySelector('.discovery-results'))`),false,'Intermediate posts stay hidden');
+  assert.equal(await evaluate(`document.querySelectorAll('.discovery-status').length`),1,'One loading message');
+  assert.equal(await evaluate(`document.querySelector('#discovery-website').disabled`),true,'Duplicate submissions disabled');
+  await assertSimple();
   await screenshot('discovery-job-progress.png');
-  await until(`Boolean(document.querySelector('.discovery-post'))`);
-  assert.match(await evaluate(`document.querySelector('#discovery-results-heading').textContent`), /Conversations your audience is having/);
-  assert.equal(await evaluate(`document.querySelectorAll('.discovery-audience-scores').length`), 4);
-  assert.match(await evaluate(`document.querySelector('.discovery-results').textContent`),/Includes related conversations from broader category searches/);
-  assert.equal(await evaluate(`Array.from(document.querySelectorAll('.discovery-post')).some(post=>post.textContent.includes('Broader category result'))`),true,'Broader results are clearly labeled');
-  assert.equal(await evaluate(`document.querySelectorAll('.discovery-filters select').length`), 4);
-  assert.equal(await evaluate(`document.querySelector('.discovery-filter-options').open`),false,'Filters are closed initially');
-  assert.equal(await evaluate(`document.querySelector('.discovery-search-details').open`),false,'Diagnostics are closed initially');
-  assert.equal(await evaluate(`Array.from(document.querySelectorAll('.discovery-match-details')).every(details=>!details.open)`),true,'Match explanations are closed initially');
-  assert.equal(await evaluate(`document.querySelectorAll('.discovery-query-plan').length`),1,'Query plan is shown once');
-  assert.equal(await evaluate(`document.querySelector('.discovery-query-plan').open`),false,'Queries remain closed after search updates');
-  await evaluate(`document.querySelector('.discovery-filter-options summary').click()`);
-  assert.equal(await evaluate('window.__lastSearch.website'), 'brand.com');
-  assert.equal(await evaluate('window.__jobSteps'), 4);
-  const setFilter = async (index, value) => evaluate(`(() => { const select=document.querySelectorAll('.discovery-filters select')[${index}]; select.value=${JSON.stringify(value)}; select.dispatchEvent(new Event('change',{bubbles:true})); })()`);
-  await setFilter(0,'90'); await until(`document.querySelectorAll('.discovery-post').length === 2`);
-  await setFilter(2,'low'); await until(`document.querySelectorAll('.discovery-post').length === 1`);
-  assert.match(await evaluate(`document.querySelector('.discovery-post').textContent`), /95\/100/);
-  assert.match(await evaluate(`document.querySelector('.discovery-post').textContent`), /12\/100/);
-  assert.match(await evaluate(`document.querySelector('.discovery-post').textContent`), /Also shared in/);
-  await setFilter(1,'workflow-discussions'); await setFilter(3,'7');
-  await until(`document.querySelectorAll('.discovery-post').length === 0`);
-  assert.match(await evaluate(`document.querySelector('.discovery-results').textContent`), /Your retrieved results are preserved/);
-  await setFilter(3,'all'); await until(`document.querySelectorAll('.discovery-post').length === 1`);
-  await setFilter(0,'0'); await setFilter(2,'all'); await setFilter(1,'product-recommendations');
-  await until(`document.querySelectorAll('.discovery-post').length === 1`);
-  assert.match(await evaluate(`document.querySelector('.discovery-post h3').textContent`), /favourite meeting note tools/);
-  await setFilter(1,'all'); await until(`document.querySelectorAll('.discovery-post').length === 4`);
-  await evaluate(`document.querySelector('.discovery-filter-options summary').click(); document.querySelector('.discovery-match-details summary').click()`);
-  assert.equal(await evaluate(`document.querySelector('.discovery-match-details').open`),true,'Match explanation can be opened');
-  await evaluate(`document.querySelector('.discovery-match-details summary').click()`);
+  await until(`document.querySelectorAll('.discovery-post').length===4`);
+  await assertSimple();
+  assert.equal(await evaluate(`Boolean(document.querySelector('.discovery-status'))`),false);
+  assert.equal(await evaluate(`document.querySelector('.discovery-result-count').textContent`),'4 posts');
+  assert.equal(await evaluate(`getComputedStyle(document.querySelector('.discovery-results')).outlineStyle`),'none','Programmatic result focus has no distracting page-sized outline');
+  assert.equal(await evaluate(`document.querySelector('.discovery-post h3 a').getAttribute('href')`),'https://www.reddit.com/r/sales/comments/abc/topic/');
+  assert.equal(await evaluate('window.__lastSearch.website'),'brand.com');
+  assert.equal(await evaluate('window.__lastSearch.confirmed'),true);
+  assert.equal(await evaluate('window.__lastSearch.window'),'this-month');
+  assert.equal(await evaluate('window.__lastSearch.topics.length'),3,'Website-derived topics stay internal');
+  assert.equal(await evaluate(`window.__discoveryCalls.filter(url=>url==='/api/discover/website').length`),1);
+  assert.equal(await evaluate(`window.__discoveryCalls.filter(url=>url==='/api/discover/posts').length`),1);
   await screenshot('discovery-specific-results.png');
   await send('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   await screenshot('discovery-results-mobile.png');
-  assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'),false,'Results and filters fit mobile');
-  assert.equal(await evaluate(`Array.from(document.querySelectorAll('.discovery-filters select')).every(select=>getComputedStyle(select).backgroundImage!=='none' && getComputedStyle(select).colorScheme==='dark')`),true,'All result dropdowns have readable dark menus and arrows');
+  assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'),false,'Simple search and results fit mobile');
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1050, deviceScaleFactor: 1, mobile: false });
-  assert.equal(await evaluate(`document.querySelector('.discovery-results-cta a').getAttribute('href')`), '/?role=brand#waitlist');
-  await evaluate(`window.__pauseNextSearch=true; document.querySelector('.discovery-review').requestSubmit()`);
-  await until(`Boolean(document.querySelector('.discovery-continue button'))`);
-  assert.equal(await evaluate(`Boolean(document.querySelector('#brand-discovery-error'))`),false,'Pending results are not shown as an API failure');
-  assert.match(await evaluate(`document.querySelector('.discovery-results-note').textContent`),/still pending/);
-  assert.doesNotMatch(await evaluate(`document.querySelector('.discovery-results-note').textContent`),/No matching|could not complete/);
-  const submittedBeforeResume=await evaluate(`window.__discoveryCalls.filter(url=>url==='/api/discover/posts').length`);
-  await screenshot('discovery-pending-results.png');
-  await evaluate(`document.querySelector('.discovery-continue button').click()`);
-  await until(`document.querySelectorAll('.discovery-post').length===4 && !document.querySelector('.discovery-progress')`);
-  assert.equal(await evaluate('window.__resumeChecks'),1,'Check results uses the saved job');
-  assert.equal(await evaluate(`window.__discoveryCalls.filter(url=>url==='/api/discover/posts').length`),submittedBeforeResume,'Checking results does not submit a new search');
+
+  await evaluate(`window.__pauseNextSearch=true`);
+  await submit();
+  await until(`window.__resumeChecks===1`);
+  assert.equal(await evaluate(`Boolean(document.querySelector('.discovery-results'))`),false,'Paused jobs continue without intermediate output');
+  await until(`document.querySelectorAll('.discovery-post').length===4 && !document.querySelector('.discovery-status')`);
+  await assertSimple();
+  assert.equal(await evaluate(`window.__discoveryCalls.filter(url=>url==='/api/discover/posts').length`),2,'Continuation reuses the existing job instead of creating another search');
+
+  await evaluate(`window.__resultMode='empty'`);
+  await submit();
+  await until(`Boolean(document.querySelector('.discovery-results-note'))`);
+  assert.match(await evaluate(`document.querySelector('.discovery-results-note').textContent`),/No relevant conversations/);
+  assert.equal(await evaluate(`Boolean(document.querySelector('#brand-discovery-error'))`),false,'Confirmed zero results are not an API error');
+
+  await evaluate(`window.__resultMode='failed'`);
+  await submit();
+  await until(`Boolean(document.querySelector('#brand-discovery-error'))`);
+  assert.equal(await evaluate(`Boolean(document.querySelector('.discovery-results'))`),false,'Provider failure is not reported as zero matches');
+
+  await evaluate(`window.__resultMode='partial'`);
+  await submit();
+  await until(`document.querySelectorAll('.discovery-post').length===4`);
+  assert.match(await evaluate(`document.querySelector('.discovery-results-note').textContent`),/Available results/);
+  await assertSimple();
+
+  await evaluate(`window.__resultMode='bounded'; window.__resumeChecks=0`);
+  await submit();
+  await until(`Boolean(document.querySelector('#brand-discovery-error'))`);
+  assert.equal(await evaluate(`window.__resumeChecks`),2,'Automatic continuation has a strict limit');
+  assert.equal(await evaluate(`Boolean(document.querySelector('.discovery-status'))`),false);
+
   if (focused) {
     assert.deepEqual(exceptions, []);
-    console.log(JSON.stringify({passed:true,checks:['pending is distinct from failure and no matches','check results resumes the saved job','queries closed by default','single query dropdown','optional details hidden','concise progress status','expandable match explanations','18-query scrolling','search type filtering','visible dropdown and expand arrows','mobile page scrolling','reachable confirmation controls','four combined result filters','mobile overflow','preserved results'],providerCalls:0}));
+    console.log(JSON.stringify({passed:true,checks:['single-click website search','final results only','no queries or filters','automatic saved-job continuation','bounded continuation','distinct empty and error states','partial results preserved','mobile overflow'],providerCalls:0}));
     process.exitCode = 0;
   } else {
   await evaluate(`document.querySelector('nav a[href="/creators"]').click()`);
@@ -237,7 +213,7 @@ try {
   await screenshot('discovery-creators-mobile.png');
   assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false);
   assert.deepEqual(exceptions, []);
-  console.log(JSON.stringify({ passed: true, checks: ['scrollable 18-query plan', 'query type filtering', 'visible expand controls and dropdown arrows', 'mobile page scrolling and reachable confirmation controls', 'audience query inspection', 'separate audience and participation scores', 'four combined filters', 'high fit with low opportunity preserved', 'missing date excluded only by recency filter', 'filter reset preserves results', 'crosspost links', 'brand and creator flows', 'desktop and mobile navigation', 'no horizontal overflow'], providerCalls: 0 }));
+  console.log(JSON.stringify({ passed: true, checks: ['single-click website search', 'intermediate results hidden', 'no query controls or filters', 'automatic bounded continuation', 'empty and error states', 'partial results preserved', 'creator profile lookup unchanged', 'desktop and mobile navigation', 'no horizontal overflow'], providerCalls: 0 }));
   }
 } finally {
   socket?.close();

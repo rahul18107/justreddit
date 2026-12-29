@@ -32,7 +32,7 @@ export function brandStructuredData() {
         browserRequirements: "Requires JavaScript for interactive searches",
         publisher: { "@id": `${siteOrigin}/#organization` },
         featureList: [
-          "Build and review a product profile from a public website URL or domain",
+          "Understand a product from its public website URL or domain before finding relevant conversations",
           "Run on-demand searches for public Reddit brand mentions and product discussions",
           "Find related audience conversations without requiring an explicit brand mention",
           "Search recommendation threads and alternative or competitor discussions using the product profile",
