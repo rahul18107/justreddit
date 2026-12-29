@@ -131,22 +131,20 @@ export function RedditDiscovery({ role }: { role: "brand" | "creator" }) {
       <div className="relative mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-20">
         <div className="discovery-grid">
           <header className="discovery-heading">
-            <p className="discovery-eyebrow">{role === "brand" ? "Reddit brand monitoring" : "For creators"}</p>
+            {role === "creator" && <p className="discovery-eyebrow">For creators</p>}
             <h1 id="discovery-heading" className="font-heading">{role === "brand" ? "Find Conversations About Your Brand on Reddit" : "See your numbers."}</h1>
-            <p>{role === "brand" ? "Discover Reddit brand mentions, product recommendations and competitor comparisons—even when a relevant discussion never names your product." : "Your public Reddit profile."}</p>
+            {role === "creator" && <p>Your public Reddit profile.</p>}
           </header>
 
           <div className="discovery-tool">
-          {role === "brand" && <article className="discovery-card" aria-labelledby="brand-discovery-title" aria-busy={brandBusy}>
-            <h2 id="brand-discovery-title">Discover Reddit Discussions About Your Brand</h2>
-            <p className="discovery-intro">Enter your website or domain. Our Reddit thread finder does the rest.</p>
-            <form onSubmit={searchBrand} className="discovery-form">
-              <label htmlFor="discovery-website">Website</label>
+          {role === "brand" && <article className="discovery-card" aria-label="Reddit conversation search" aria-busy={brandBusy}>
+            <form onSubmit={searchBrand}>
+              <label htmlFor="discovery-website">Website or domain</label>
               <div className="discovery-input-row">
                 <input id="discovery-website" name="website" type="text" inputMode="url" autoComplete="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="yourbrand.com" value={website} maxLength={2048} required disabled={brandBusy} aria-describedby={brandError ? "brand-discovery-error" : "brand-discovery-note"} onChange={event => { setWebsite(event.target.value); setResults(null); setBrandError(""); setBrandNotice(""); }} />
                 <button type="submit" disabled={brandBusy || !website.trim()}>{brandBusy ? "Searching…" : "Find Reddit posts"}<Arrow /></button>
               </div>
-              <p id="brand-discovery-note" className="discovery-note">Public pages only. Searches run when you request them.</p>
+              <p id="brand-discovery-note" className="discovery-note">Public pages only.</p>
             </form>
             {brandBusy && <Status>Finding relevant Reddit conversations…</Status>}
             {brandError && <p id="brand-discovery-error" className="discovery-error" role="alert">{brandError}</p>}

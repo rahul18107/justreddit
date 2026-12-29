@@ -47,10 +47,9 @@ for (const path of paths) {
     assert.equal(title, 'Reddit Brand Monitoring – Find Conversations About Your Brand | PaidReply');
     assert.equal(description, 'Discover Reddit threads where people discuss your brand, mention your products, compare competitors, and ask for recommendations.');
     assert.equal(DomUtils.textContent(tags.find(node => node.name === 'h1')), 'Find Conversations About Your Brand on Reddit');
-    assert.equal(DomUtils.textContent(tags.find(node => node.name === 'h2')), 'Discover Reddit Discussions About Your Brand');
     const visibleText = DomUtils.textContent(tags.find(node => node.name === 'main'));
-    for (const phrase of ['Reddit brand monitoring', 'Reddit brand mentions', 'Reddit thread finder', 'competitor comparisons', 'product recommendations', 'never names your product', 'Searches run when you request them.']) {
-      assert.ok(visibleText.includes(phrase), `Brand search intent is server-rendered: ${phrase}`);
+    for (const phrase of ['Website or domain', 'Find Reddit posts', 'Public pages only.']) {
+      assert.ok(visibleText.includes(phrase), `Brand search instructions are server-rendered: ${phrase}`);
     }
     const scripts = tags.filter(node => node.name === 'script' && node.attribs.type === 'application/ld+json');
     assert.equal(scripts.length, 1, 'One brand structured-data graph');
