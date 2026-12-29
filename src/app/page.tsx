@@ -108,27 +108,38 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="discover" aria-label="Preview PaidReply" className="scroll-mt-20">
-          <div className="mx-auto max-w-6xl px-5 pb-6 sm:px-8 sm:pb-10">
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center">
-              <Link
-                href="/brands"
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#eaeaea] px-4 py-3 text-[13px] font-semibold text-[#161616] transition hover:bg-white sm:gap-2.5 sm:px-6 sm:text-sm"
-              >
-                <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-[#161616]/55 sm:text-[10px]">For brands</span>
-                <span aria-hidden="true" className="text-[#161616]/30">·</span>
-                <span className="whitespace-nowrap">Reddit Brand Monitoring</span>
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
-              <Link
-                href="/creators"
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border-strong px-4 py-3 text-[13px] font-semibold transition hover:bg-[#141414] sm:gap-2.5 sm:px-6 sm:text-sm"
-              >
-                <span className="whitespace-nowrap text-[9px] font-bold uppercase tracking-[0.12em] text-muted-dim sm:text-[10px]">For creators</span>
-                <span aria-hidden="true" className="text-muted-dim/60">·</span>
-                <span className="whitespace-nowrap">Preview your profile</span>
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-              </Link>
+        <section id="discover" aria-labelledby="discover-heading" className="scroll-mt-20">
+          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-dim">Explore PaidReply</p>
+              <h2 id="discover-heading" className="mt-4 font-heading text-4xl tracking-tight sm:text-5xl">Your next step on Reddit.</h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">Find relevant conversations for your brand, or take a look at your creator profile.</p>
+            </div>
+
+            <div className="mt-10 grid gap-4 md:grid-cols-2 sm:mt-12 sm:gap-6">
+              <article className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">For brands</p>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="text-muted-dim" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8ZM7 9h10M7 13h6" /></svg>
+                </div>
+                <h3 className="mt-7 font-heading text-3xl tracking-tight sm:text-4xl">Find conversations about your product.</h3>
+                <p className="mb-7 mt-4 max-w-md text-sm leading-relaxed text-muted">Start with your website. Discover relevant Reddit threads, product discussions, and communities where your audience spends time.</p>
+                <Link href="/brands" className="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-foreground px-5 py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-fit">
+                  Reddit Brand Monitoring
+                </Link>
+              </article>
+
+              <article className="flex min-w-0 flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">For creators</p>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="text-muted-dim" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg>
+                </div>
+                <h3 className="mt-7 font-heading text-3xl tracking-tight sm:text-4xl">See the reputation you&apos;ve built.</h3>
+                <p className="mb-7 mt-4 max-w-md text-sm leading-relaxed text-muted">Enter your Reddit username to see your public profile, karma, and account age. Get to know your numbers before joining.</p>
+                <Link href="/creators" className="mt-auto inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-foreground px-5 py-3 text-center text-sm font-semibold text-background transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:w-fit">
+                  Check your Reddit profile
+                </Link>
+              </article>
             </div>
           </div>
         </section>
